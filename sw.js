@@ -1,6 +1,6 @@
 // Busca sempre a versão nova na rede; sem internet, usa a última cópia guardada.
-const CACHE = 'games-v1';
-const ARQUIVOS = ['./', 'manifest.webmanifest', 'assets/logo.svg', 'assets/logo.ico', 'assets/logo.png', 'assets/icone-192.png'];
+const CACHE = 'games-v2';
+const ARQUIVOS = ['./', 'manifest.webmanifest', 'assets/logo.svg', 'assets/logo.ico', 'assets/logo.png', 'assets/icone-192.png', 'assets/fontes/jost.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

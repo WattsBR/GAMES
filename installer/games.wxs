@@ -29,6 +29,14 @@
                 <RemoveFolder Id="RemoveAssets" On="uninstall" />
                 <RegistryValue Root="HKCU" Key="Software\WattsBR\GAMES" Name="Assets" Type="integer" Value="1" KeyPath="yes" />
               </Component>
+              <Directory Id="PastaFontes" Name="fontes">
+                <Component Id="Fontes" Guid="9B0C5C0E-6C0A-4B57-9A35-5D3E3C1F7A64">
+                  <File Id="FonteJost" Source="assets\fontes\jost.woff2" />
+                  <File Id="FonteLicenca" Source="assets\fontes\OFL.txt" />
+                  <RemoveFolder Id="RemoveFontes" On="uninstall" />
+                  <RegistryValue Root="HKCU" Key="Software\WattsBR\GAMES" Name="Fontes" Type="integer" Value="1" KeyPath="yes" />
+                </Component>
+              </Directory>
             </Directory>
           </Directory>
         </Directory>
@@ -53,6 +61,7 @@
     <Feature Id="Principal" Title="GAMES" Level="1">
       <ComponentRef Id="Aplicativo" />
       <ComponentRef Id="Assets" />
+      <ComponentRef Id="Fontes" />
       <ComponentRef Id="AtalhoMenu" />
       <ComponentRef Id="AtalhoDesktop" />
     </Feature>
