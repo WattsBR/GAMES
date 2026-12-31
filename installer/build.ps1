@@ -1,6 +1,6 @@
 ﻿# Gera dist\GAMES-<versão>.msi. Requer os binários do WiX 3.14 (wix314-binaries.zip).
 # Uso: .\installer\build.ps1 -Wix C:\caminho\do\wix
-param([Parameter(Mandatory)][string]$Wix, [string]$Versao = '1.0.7')
+param([Parameter(Mandatory)][string]$Wix, [string]$Versao = '1.0.8')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 Push-Location (Split-Path $PSScriptRoot)
@@ -12,8 +12,8 @@ try {
     $g = [Drawing.Graphics]::FromImage($b)
     $g.InterpolationMode = 'HighQualityBicubic'
     $g.Clear([Drawing.Color]::White)
-    $azul = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#0066b3'))
-    $g.FillRectangle($azul, 0, 0, $faixa, $h)
+    $fundo = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#ffffff'))
+    $g.FillRectangle($fundo, 0, 0, $faixa, $h)
     $g.DrawImage($logo, $x, $y, $lado, $lado)
     $b.Save("$PWD\dist\obj\$arquivo", [Drawing.Imaging.ImageFormat]::Bmp)
     $g.Dispose(); $b.Dispose()

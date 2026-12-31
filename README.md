@@ -29,7 +29,7 @@ Para usar sem internet, baixe o repositório e abra `index.html`. Não precisa i
 Baixe e extraia o `wix314-binaries.zip` do [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) e rode no PowerShell:
 
 ```powershell
-.\installer\build.ps1 -Wix C:\caminho\do\wix -Versao 1.0.7
+.\installer\build.ps1 -Wix C:\caminho\do\wix -Versao 1.0.8
 ```
 
 O arquivo sai na pasta `dist`. Aumente a versão a cada publicação.
