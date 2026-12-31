@@ -1,6 +1,6 @@
 ﻿# Gera dist\GAMES-<versão>.msi. Requer os binários do WiX 3.14 (wix314-binaries.zip).
 # Uso: .\installer\build.ps1 -Wix C:\caminho\do\wix
-param([Parameter(Mandatory)][string]$Wix, [string]$Versao = '1.0.0')
+param([Parameter(Mandatory)][string]$Wix, [string]$Versao = '1.0.1')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 Push-Location (Split-Path $PSScriptRoot)

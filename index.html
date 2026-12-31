@@ -36,8 +36,8 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--verd
 .dinheiro{display:flex;align-items:center;margin-top:6px;border:1.5px solid #7f9788;border-radius:10px;padding-left:14px}
 .dinheiro:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px #0b7a4b33}
 .dinheiro input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.4rem;font-weight:700;color:inherit;padding:9px 12px}
-.atalhos{display:flex;gap:6px;margin-top:8px}
-.atalhos button{flex:1;padding:6px 0;font-size:.9rem;border-color:var(--linha);color:var(--tinta)}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.atalhos button{flex:1 0 auto;min-width:52px;padding:6px 8px;font-size:.9rem;border-color:var(--linha);color:var(--tinta)}
 fieldset{border:0;min-width:0}
 .modos{display:grid;grid-template-columns:1fr 1fr;background:#e6eee9;border-radius:10px;padding:4px;margin-top:6px}
 .modos label{position:relative;text-align:center;padding:8px 4px;border-radius:7px;cursor:pointer;color:var(--suave)}
@@ -98,7 +98,7 @@ footer{max-width:1248px;margin:auto;padding:0 24px 40px;font-size:.9rem;color:va
   </div>
   <div><label for="valor">Valor máximo</label>
     <div class="dinheiro"><span class="suave">R$</span><input id="valor" type="number" inputmode="decimal" min="6" max="1000000" step="0.01" value="60" aria-describedby="erro"></div>
-    <div class="atalhos"><button type="button" value="30">30</button><button type="button" value="60">60</button><button type="button" value="100">100</button><button type="button" value="300">300</button><button type="button" value="1000">1.000</button></div>
+    <div class="atalhos" id="atalhos" role="group" aria-label="Valores sugeridos, sem sobra"></div>
   </div>
   <fieldset><legend>Como usar o valor</legend>
     <div class="modos"><label><input type="radio" name="modo" value="variavel" checked>Variável</label><label><input type="radio" name="modo" value="fixo">Fixo</label></div>
@@ -235,6 +235,9 @@ function atualizar() {
   else if (centavos > MAXIMO) erro = `O limite deste gerador é ${reais(MAXIMO)}.`;
   else if (!variavel && centavos < preco) erro = `Uma aposta de ${n} dezenas custa ${reais(preco)}. Aumente o valor ou escolha menos dezenas.`;
   plano = calcularPlano(erro ? 0 : centavos, n, variavel);
+  // Sugestões sem sobra: múltiplos de R$ 6,00 no variável e do preço da aposta no fixo.
+  const sugestoes = variavel ? [30, 60, 120, 300, 600] : [1, 2, 3, 5, 10].map(q => q * preco / 100).filter(v => v * 100 <= MAXIMO);
+  $('atalhos').innerHTML = sugestoes.map(v => `<button type="button" value="${v}">${num(v)}</button>`).join('');
   $('qtd').textContent = dois(n);
   $('preco').textContent = `${reais(preco)} por aposta`;
   $('ajuda').textContent = variavel ? 'Completa o saldo com apostas de menos dezenas.' : 'Todas as apostas têm as mesmas dezenas. Pode sobrar saldo.';
@@ -262,8 +265,11 @@ function mostrarMais() {
 const texto = () => gerado.map(a => a.map(dois).join(' ')).join('\r\n');
 
 $('form').addEventListener('input', atualizar);
-document.querySelector('.atalhos').addEventListener('click', e => {
-  if (e.target.value) { $('valor').value = e.target.value; atualizar(); }
+$('atalhos').addEventListener('click', e => {
+  if (e.target.value) { const v = e.target.value;
+    $('valor').value = v; atualizar();
+    $('atalhos').querySelector(`[value="${v}"]`).focus(); // a lista foi refeita
+  }
 });
 $('form').addEventListener('submit', e => {
   e.preventDefault();
