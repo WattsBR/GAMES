@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" role="img" aria-label="GAMES">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GAMES">
 <rect width="100" height="100" rx="24" fill="#fff"/>
-<path d="M73.3 26.7A33 33 0 1 0 83 50H74" fill="none" stroke="#005ca9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(47.5 47.5)" fill="#209869">
+<path d="M73.3 26.7A33 33 0 1 0 83 50H74" fill="none" stroke="#0066b3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(47.5 47.5)">
+<path fill="#8fcbb3" transform="rotate(135)" d="M0-1.2C-2.5-5-8.6-8.5-8.6-14.6A4.8 4.8 0 0 1 0-16.4A4.8 4.8 0 0 1 8.6-14.6C8.6-8.5 2.5-5 0-1.2Z"/>
+<path fill="#8fcbb3" transform="rotate(315)" d="M0-1.2C-2.5-5-8.6-8.5-8.6-14.6A4.8 4.8 0 0 1 0-16.4A4.8 4.8 0 0 1 8.6-14.6C8.6-8.5 2.5-5 0-1.2Z"/>
 <path d="M0 0Q0 14 6 23" fill="none" stroke="#209869" stroke-width="3.2" stroke-linecap="round"/>
-<path id="f" transform="rotate(45)" d="M0-1.2C-2.5-5-8.6-8.5-8.6-14.6A4.8 4.8 0 0 1 0-16.4A4.8 4.8 0 0 1 8.6-14.6C8.6-8.5 2.5-5 0-1.2Z"/>
-<use xlink:href="#f" transform="rotate(90)"/><use xlink:href="#f" transform="rotate(180)"/><use xlink:href="#f" transform="rotate(270)"/>
+<path fill="#209869" transform="rotate(45)" d="M0-1.2C-2.5-5-8.6-8.5-8.6-14.6A4.8 4.8 0 0 1 0-16.4A4.8 4.8 0 0 1 8.6-14.6C8.6-8.5 2.5-5 0-1.2Z"/>
+<path fill="#209869" transform="rotate(225)" d="M0-1.2C-2.5-5-8.6-8.5-8.6-14.6A4.8 4.8 0 0 1 0-16.4A4.8 4.8 0 0 1 8.6-14.6C8.6-8.5 2.5-5 0-1.2Z"/>
 </g>
 </svg>
