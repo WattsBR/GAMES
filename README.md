@@ -1,0 +1,19 @@
+# <img src="assets/logo.svg" width="40" alt=""> GAMES - Gerador de Apostas Mega-Sena
+
+Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quantas apostas cabem no valor e sorteia os números.
+
+**Usar no navegador:** https://wattsbr.github.io/GAMES/
+
+## O que faz
+
+- Sorteia de 6 a 20 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
+- Calcula os jogos simples de cada aposta: C(n, 6), a R$ 6,00 por jogo.
+- No modo **Variável**, completa o saldo com apostas de menos dezenas. No modo **Fixo**, todas as apostas têm as mesmas dezenas.
+- Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
+- Copia as apostas ou baixa em TXT.
+
+Para usar sem internet, baixe o repositório e abra `index.html`. Não precisa instalar nada.
+
+## Aviso
+
+Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Proibido para menores de 18 anos.

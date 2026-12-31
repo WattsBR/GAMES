@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMES - Gerador de Apostas Mega-Sena</title>
+<meta name="description" content="Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula os jogos e sorteia os números.">
+<meta name="theme-color" content="#063d29">
+<link rel="icon" href="assets/logo.ico" sizes="any">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--noite:#063d29;--verde:#0b7a4b;--claro:#e0f3e8;--ouro:#ffc53d;--fundo:#f0f5f1;--papel:#fff;--tinta:#10261b;--suave:#4c6456;--linha:#d3dfd7;--erro:#a32a1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,ol,fieldset{margin:0;padding:0}
+.faixa{background:var(--noite);color:#fff;padding:26px 24px 104px}
+.marca{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px}
+.marca img{width:72px;height:72px;flex:none}
+h1{font-size:2.5rem;line-height:1;font-weight:800;letter-spacing:-.02em}
+h1 span{display:block;font-size:1.05rem;line-height:1.4;font-weight:400;letter-spacing:0;color:#c5e3d2;margin-top:6px}
+main{max-width:1248px;margin:-80px auto 0;padding:0 24px 32px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.direita{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.cartao{background:var(--papel);border-radius:16px;padding:22px;box-shadow:0 1px 2px #0a2c1c1a,0 8px 24px #0a2c1c14;min-width:0}
+.largo{grid-column:1/-1}
+h2{font-size:1.15rem;line-height:1.3}
+.suave{color:var(--suave)}
+.topo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+form{display:grid;gap:22px}
+label,legend{font-weight:600}
+.linha{display:flex;justify-content:space-between;align-items:baseline}
+output{font-size:2.6rem;line-height:1;font-weight:800;color:var(--verde)}
+input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--verde);cursor:pointer}
+.pontas{display:flex;justify-content:space-between;font-size:.875rem;color:var(--suave)}
+.dinheiro{display:flex;align-items:center;margin-top:6px;border:1.5px solid #7f9788;border-radius:10px;padding-left:14px}
+.dinheiro:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px #0b7a4b33}
+.dinheiro input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.4rem;font-weight:700;color:inherit;padding:9px 12px}
+.atalhos{display:flex;gap:6px;margin-top:8px}
+.atalhos button{flex:1;padding:6px 0;font-size:.9rem;border-color:var(--linha);color:var(--tinta)}
+fieldset{border:0;min-width:0}
+.modos{display:grid;grid-template-columns:1fr 1fr;background:#e6eee9;border-radius:10px;padding:4px;margin-top:6px}
+.modos label{position:relative;text-align:center;padding:8px 4px;border-radius:7px;cursor:pointer;color:var(--suave)}
+.modos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.modos label:has(:checked){background:#fff;color:var(--tinta);box-shadow:0 1px 3px #0a2c1c33}
+.modos label:has(:focus-visible){outline:3px solid var(--ouro)}
+#ajuda{font-size:.9rem;margin-top:8px;min-height:2.8em}
+button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;transition:background .15s}
+button:hover{background:var(--claro)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.principal{background:var(--ouro);border-color:var(--ouro);color:#2b1f00;font-size:1.15rem;font-weight:700;padding:14px}
+.principal:hover{background:#ffb60f}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+#titulo:focus{outline:0}
+#erro{color:var(--erro);font-weight:600}
+#erro:empty{display:none}
+.volante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
+.volante span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:50%;font-size:.875rem;font-weight:600;color:var(--suave)}
+.volante .marcada{background:var(--verde);border-color:var(--verde);color:#fff;animation:marca .28s ease-out backwards}
+@keyframes marca{from{transform:scale(.4);opacity:0}}
+#legenda{margin-top:14px;font-size:.95rem}
+.passos{display:flex;gap:6px}
+.passos button{width:38px;height:38px;padding:0;font-size:1.2rem;line-height:1}
+.rolagem{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--linha);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.875rem;color:var(--suave);font-weight:600}
+tfoot td{font-weight:700;border-bottom:0}
+tr.atual td{background:var(--claro);font-weight:700}
+#resumo{margin-top:8px;font-size:.95rem}
+.acoes{display:flex;gap:8px}
+ol{list-style:none;margin-top:14px}
+.aposta{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--linha);border-radius:0;padding:12px 10px;color:var(--tinta);font-weight:400}
+.aposta[aria-pressed=true]{background:var(--claro);border-radius:10px;border-color:transparent}
+.aposta b{font-weight:600}
+.dezenas{display:flex;flex-wrap:wrap;gap:5px}
+.dezenas i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:.95rem}
+.custo{text-align:right}
+.custo small{display:block;font-size:.875rem;color:var(--suave)}
+#mais{margin-top:14px}
+summary{cursor:pointer;font-weight:600;font-size:1.15rem}
+footer{max-width:1248px;margin:auto;padding:0 24px 40px;font-size:.9rem;color:var(--suave)}
+[hidden]{display:none!important}
+@media(max-width:1080px){.direita{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.faixa{padding:20px 14px 100px}.marca img{width:58px;height:58px}h1{font-size:2rem}h1 span{font-size:.95rem}.cartao{padding:18px}.aposta{grid-template-columns:1fr auto;gap:8px}.aposta .dezenas{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="faixa"><div class="marca"><img src="assets/logo.svg" alt=""><h1>GAMES <span>Gerador de Apostas Mega-Sena</span></h1></div></header>
+<main>
+<form class="cartao" id="form">
+  <div>
+    <div class="linha"><label for="dezenas">Dezenas por aposta</label><output id="qtd" for="dezenas">06</output></div>
+    <input type="range" id="dezenas" min="6" max="20" value="6">
+    <div class="pontas"><span>06</span><span id="preco"></span><span>20</span></div>
+  </div>
+  <div><label for="valor">Valor máximo</label>
+    <div class="dinheiro"><span class="suave">R$</span><input id="valor" type="number" inputmode="decimal" min="6" max="1000000" step="0.01" value="60" aria-describedby="erro"></div>
+    <div class="atalhos"><button type="button" value="30">30</button><button type="button" value="60">60</button><button type="button" value="100">100</button><button type="button" value="300">300</button><button type="button" value="1000">1.000</button></div>
+  </div>
+  <fieldset><legend>Como usar o valor</legend>
+    <div class="modos"><label><input type="radio" name="modo" value="variavel" checked>Variável</label><label><input type="radio" name="modo" value="fixo">Fixo</label></div>
+    <p id="ajuda" class="suave"></p>
+  </fieldset>
+  <p id="erro" role="alert"></p>
+  <button class="principal" id="gerar">Gerar apostas</button>
+</form>
+<div class="direita">
+  <section class="cartao">
+    <div class="topo"><h2 id="qual">Volante</h2><div class="passos" id="passos" hidden><button type="button" id="antes" aria-label="Aposta anterior">‹</button><button type="button" id="depois" aria-label="Próxima aposta">›</button></div></div>
+    <div class="volante" id="volante"></div>
+    <p id="legenda" class="suave"></p>
+  </section>
+  <section class="cartao"><h2>O que cabe no valor</h2>
+    <div class="rolagem"><table id="plano"><thead><tr><th>Dezenas</th><th>Apostas</th><th>Jogos</th><th>Subtotal</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p id="resumo" class="suave" aria-live="polite"></p>
+  </section>
+  <section class="cartao largo" id="resultado" hidden>
+    <div class="topo"><h2 id="titulo" tabindex="-1"></h2><div class="acoes"><button type="button" id="copiar">Copiar</button><button type="button" id="baixar">Baixar TXT</button></div></div>
+    <p id="chance" class="suave"></p><ol id="lista"></ol>
+    <button type="button" id="mais" hidden>Mostrar mais</button>
+  </section>
+  <details class="cartao largo"><summary>Tabela de preços e chances</summary>
+    <div class="rolagem"><table id="tabela"><thead><tr><th>Dezenas</th><th>Jogos simples</th><th>Valor</th><th>Chance de Sena</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</div>
+</main>
+<footer>Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Proibido para menores de 18 anos.</footer>
+<script id="logica">
+const PRECO = 600; // centavos por jogo simples
+const MAXIMO = 100000000; // R$ 1.000.000,00 em centavos
+
+function combinacoes(n, k) {
+  if (k > n) return 0;
+  let r = 1;
+  for (let i = 1; i <= k; i++) r = r * (n - k + i) / i;
+  return r;
+}
+const TOTAL = combinacoes(60, 6);
+const jogosSimples = n => combinacoes(n, 6);
+
+// Encaixa primeiro as apostas maiores; no modo variável, o saldo desce até 6 dezenas.
+function calcularPlano(centavos, dezenas, variavel) {
+  const itens = [];
+  let saldo = centavos;
+  for (let n = dezenas; n >= (variavel ? 6 : dezenas); n--) {
+    const jogos = jogosSimples(n), quantidade = Math.floor(saldo / (jogos * PRECO));
+    if (!quantidade) continue;
+    itens.push({ dezenas: n, quantidade, jogos: quantidade * jogos, custo: quantidade * jogos * PRECO });
+    saldo -= quantidade * jogos * PRECO;
+  }
+  const soma = c => itens.reduce((t, i) => t + i[c], 0);
+  return { itens, saldo, apostas: soma('quantidade'), jogos: soma('jogos'), custo: soma('custo') };
+}
+
+// Inteiro uniforme em [0, limite): descarta valores que favoreceriam alguns números.
+function aleatorio(limite) {
+  const teto = Math.floor(2 ** 32 / limite) * limite, b = new Uint32Array(1);
+  do crypto.getRandomValues(b); while (b[0] >= teto);
+  return b[0] % limite;
+}
+function sortear(n) {
+  const v = Array.from({ length: 60 }, (_, i) => i + 1);
+  for (let i = 0; i < n; i++) {
+    const j = i + aleatorio(60 - i);
+    [v[i], v[j]] = [v[j], v[i]];
+  }
+  return v.slice(0, n).sort((a, b) => a - b);
+}
+
+// Índice único (0 a TOTAL-1) de cada jogo simples contido na aposta.
+const BIN = Array.from({ length: 61 }, (_, n) => Array.from({ length: 7 }, (_, k) => combinacoes(n, k)));
+function indices(ap) {
+  const saida = [];
+  (function descer(inicio, k, soma) {
+    if (k > 6) { saida.push(soma); return; }
+    for (let i = inicio; i <= ap.length - (7 - k); i++) descer(i + 1, k + 1, soma + BIN[ap[i] - 1][k]);
+  })(0, 1, 0);
+  return saida;
+}
+
+// Sorteia de novo quando uma aposta repete jogos simples de outra; fica com a de menor repetição.
+function gerarApostas(plano) {
+  const usados = new Uint8Array(Math.ceil(TOTAL / 8)), apostas = [];
+  let distintos = 0;
+  for (const item of plano.itens) for (let q = 0; q < item.quantidade; q++) {
+    let melhor = null;
+    for (let t = item.dezenas > 15 ? 8 : 30; t > 0; t--) {
+      const ap = sortear(item.dezenas), ids = indices(ap);
+      let rep = 0;
+      for (const id of ids) if (usados[id >> 3] & (1 << (id & 7))) rep++;
+      if (!melhor || rep < melhor.rep) melhor = { ap, ids, rep };
+      if (!rep) break;
+    }
+    for (const id of melhor.ids) usados[id >> 3] |= 1 << (id & 7);
+    distintos += melhor.ids.length - melhor.rep;
+    apostas.push(melhor.ap);
+  }
+  return { apostas, distintos };
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const num = v => v.toLocaleString('pt-BR');
+const reais = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const dois = n => String(n).padStart(2, '0');
+const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
+const linha = (cs, classe = '') => `<tr class="${classe}">${cs.map(c => `<td>${c}</td>`).join('')}</tr>`;
+const LOTE = 100;
+let plano, gerado = [], exibidas = 0, atual = -1;
+
+function marcar(i) {
+  atual = i;
+  const ap = gerado[i] || [];
+  $('volante').innerHTML = Array.from({ length: 60 }, (_, k) => {
+    const p = ap.indexOf(k + 1);
+    return p < 0 ? `<span>${dois(k + 1)}</span>` : `<span class="marcada" style="animation-delay:${p * 35}ms">${dois(k + 1)}</span>`;
+  }).join('');
+  $('qual').textContent = ap.length ? `Aposta ${num(i + 1)} de ${num(gerado.length)}` : 'Volante';
+  $('legenda').textContent = ap.length ? `Dezenas: ${ap.map(dois).join(', ')}` : 'As dezenas sorteadas aparecem marcadas aqui.';
+  $('passos').hidden = gerado.length < 2;
+  $('antes').disabled = i <= 0;
+  $('depois').disabled = i >= gerado.length - 1;
+  document.querySelectorAll('.aposta').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+}
+
+function atualizar() {
+  const n = +$('dezenas').value, centavos = Math.round(+$('valor').value * 100);
+  const variavel = document.querySelector('[name=modo]:checked').value === 'variavel';
+  const preco = jogosSimples(n) * PRECO;
+  let erro = '';
+  if (!(centavos >= PRECO)) erro = `Informe pelo menos ${reais(PRECO)}, o preço de um jogo simples.`;
+  else if (centavos > MAXIMO) erro = `O limite deste gerador é ${reais(MAXIMO)}.`;
+  else if (!variavel && centavos < preco) erro = `Uma aposta de ${n} dezenas custa ${reais(preco)}. Aumente o valor ou escolha menos dezenas.`;
+  plano = calcularPlano(erro ? 0 : centavos, n, variavel);
+  $('qtd').textContent = dois(n);
+  $('preco').textContent = `${reais(preco)} por aposta`;
+  $('ajuda').textContent = variavel ? 'Completa o saldo com apostas de menos dezenas.' : 'Todas as apostas têm as mesmas dezenas. Pode sobrar saldo.';
+  $('erro').textContent = erro;
+  $('gerar').disabled = !!erro;
+  $('plano').tBodies[0].innerHTML = plano.itens.map(i => linha([dois(i.dezenas), num(i.quantidade), num(i.jogos), reais(i.custo)])).join('');
+  $('plano').tFoot.innerHTML = linha(['Total', num(plano.apostas), num(plano.jogos), reais(plano.custo)]);
+  $('resumo').textContent = erro ? '' : (plano.saldo ? `Sobram ${reais(plano.saldo)}.` : 'O valor é usado por inteiro.') +
+    (centavos < preco ? ` Uma aposta de ${n} dezenas custa ${reais(preco)}, então entram apostas menores.` : '');
+  $('tabela').tBodies[0].innerHTML = Array.from({ length: 15 }, (_, i) => i + 6).map(d =>
+    linha([dois(d), num(jogosSimples(d)), reais(jogosSimples(d) * PRECO), `1 em ${num(Math.round(TOTAL / jogosSimples(d)))}`], d === n ? 'atual' : '')).join('');
+  $('resultado').hidden = true;
+  gerado = [];
+  marcar(-1);
+}
+
+function mostrarMais() {
+  $('lista').insertAdjacentHTML('beforeend', gerado.slice(exibidas, exibidas + LOTE).map((a, k) => {
+    const i = exibidas + k, j = jogosSimples(a.length);
+    return `<li><button type="button" class="aposta" data-i="${i}" aria-pressed="${i === atual}"><b>Aposta ${num(i + 1)}</b><span class="dezenas">${a.map(d => `<i>${dois(d)}</i>`).join(' ')}</span><span class="custo">${reais(j * PRECO)}<small>${plural(j, 'jogo', 'jogos')}</small></span></button></li>`;
+  }).join(''));
+  exibidas = Math.min(exibidas + LOTE, gerado.length);
+  $('mais').hidden = exibidas >= gerado.length;
+}
+const texto = () => gerado.map(a => a.map(dois).join(' ')).join('\r\n');
+
+$('form').addEventListener('input', atualizar);
+document.querySelector('.atalhos').addEventListener('click', e => {
+  if (e.target.value) { $('valor').value = e.target.value; atualizar(); }
+});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  atualizar();
+  if ($('gerar').disabled) return;
+  const r = gerarApostas(plano), repetidos = plano.jogos - r.distintos;
+  gerado = r.apostas; exibidas = 0;
+  $('lista').innerHTML = '';
+  $('titulo').textContent = `${plural(gerado.length, 'aposta gerada', 'apostas geradas')} por ${reais(plano.custo)}`;
+  $('chance').textContent = `Chance de Sena com o conjunto: 1 em ${num(Math.round(TOTAL / r.distintos))}.` +
+    (repetidos ? ` ${plural(repetidos, 'jogo simples se repete', 'jogos simples se repetem')} entre as apostas e não ${repetidos === 1 ? 'conta' : 'contam'} duas vezes.` : '');
+  marcar(0);
+  mostrarMais();
+  $('resultado').hidden = false;
+  $('titulo').focus({ preventScroll: innerWidth > 780 });
+});
+$('lista').addEventListener('click', e => { const b = e.target.closest('.aposta'); if (b) marcar(+b.dataset.i); });
+$('antes').addEventListener('click', () => marcar(atual - 1));
+$('depois').addEventListener('click', () => marcar(atual + 1));
+$('mais').addEventListener('click', mostrarMais);
+$('copiar').addEventListener('click', async () => {
+  let msg = 'Copiado';
+  try { await navigator.clipboard.writeText(texto()); } catch { msg = 'Não copiou, use Baixar TXT'; }
+  $('copiar').textContent = msg;
+  setTimeout(() => $('copiar').textContent = 'Copiar', 2000);
+});
+$('baixar').addEventListener('click', () => {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([texto()], { type: 'text/plain' }));
+  a.href = url; a.download = 'apostas-mega-sena.txt'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+atualizar();
+</script>
+</body>
+</html>
