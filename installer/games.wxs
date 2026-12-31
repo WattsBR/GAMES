@@ -18,6 +18,9 @@
           <Directory Id="INSTALLFOLDER" Name="GAMES">
             <Component Id="Aplicativo" Guid="4F65DE9A-A34C-4C87-8AEF-86C0EB44D099">
               <File Id="IndexHtml" Source="index.html" />
+              <File Id="TermosHtml" Source="termos.html" />
+              <File Id="PrivacidadeHtml" Source="privacidade.html" />
+              <File Id="Licenca" Name="LICENSE.txt" Source="LICENSE" />
               <RemoveFolder Id="RemovePasta" On="uninstall" />
               <RemoveFolder Id="RemoveProgramas" Directory="ProgramasUsuario" On="uninstall" />
               <RegistryValue Root="HKCU" Key="Software\WattsBR\GAMES" Name="Aplicativo" Type="integer" Value="1" KeyPath="yes" />
@@ -66,18 +69,19 @@
       <ComponentRef Id="AtalhoDesktop" />
     </Feature>
 
-    <!-- Telas: boas-vindas, confirmação, progresso e fim, com opção de abrir o GAMES. -->
+    <!-- Telas: boas-vindas, termos de uso, confirmação, progresso e fim, com opção de abrir o GAMES. -->
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Abrir o GAMES agora" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#IndexHtml]" />
     <CustomAction Id="AbrirGames" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" Return="ignore" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\termos.rtf" />
     <WixVariable Id="WixUIBannerBmp" Value="dist\obj\banner.bmp" />
     <WixVariable Id="WixUIDialogBmp" Value="dist\obj\dialog.bmp" />
     <UI>
       <UIRef Id="WixUI_InstallDir" />
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="9">NOT Installed</Publish>
-      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="9">NOT Installed</Publish>
+      <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="9">LicenseAccepted = "1"</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="LicenseAgreementDlg" Order="9">NOT Installed</Publish>
       <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="AbrirGames" Order="1">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed</Publish>
     </UI>
   </Product>

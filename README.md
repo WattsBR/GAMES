@@ -1,18 +1,10 @@
-# <img src="assets/logo.svg" width="40" alt=""> GAMES - Gerador de Apostas Mega-Sena
+# <img src="assets/logo.svg" width="48" alt=""> GAMES - Gerador de Apostas Mega-Sena
 
 Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quantas apostas cabem no valor e sorteia os números.
 
-**Usar no navegador:** https://wattsbr.github.io/GAMES/
+**Usar agora:** https://wattsbr.github.io/GAMES/
 
-**Instalar como app em qualquer sistema (PWA):** abra o site e
-
-- no Chrome ou Edge (Windows, macOS, Linux e Android), clique em **Instalar app** ou use a opção de instalar no menu do navegador;
-- no iPhone ou iPad, abra no Safari e toque em **Compartilhar > Adicionar à Tela de Início**;
-- no Safari do Mac, use **Arquivo > Adicionar ao Dock**.
-
-Depois da primeira visita, funciona sem internet.
-
-**Instalar no Windows com MSI:** baixe o arquivo `.msi` na [versão mais recente](https://github.com/WattsBR/GAMES/releases/latest). O instalador não tem assinatura digital, então o Windows pode mostrar um alerta.
+> **Proibido para menores de 18 anos.** O GAMES é um projeto independente, sem vínculo com a CAIXA ou as Loterias CAIXA. Ele não registra apostas e não aumenta a chance de ganhar. Você decide quanto gasta e responde por isso. Leia os [Termos de uso](https://wattsbr.github.io/GAMES/termos.html).
 
 ## O que faz
 
@@ -21,23 +13,43 @@ Depois da primeira visita, funciona sem internet.
 - No modo **Variável**, completa o saldo com apostas de menos dezenas. No modo **Fixo**, todas as apostas têm as mesmas dezenas.
 - Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
 - Copia as apostas ou baixa em TXT.
+- Funciona sem internet depois da primeira visita.
 
-Para usar sem internet, baixe o repositório e abra `index.html`. Não precisa instalar nada.
+O preço de R$ 6,00 é o usado em dezembro de 2026. Confira o valor atual nos canais oficiais antes de apostar.
+
+## Instalar
+
+| Sistema | Como instalar |
+|---|---|
+| Windows, macOS, Linux e Android | No Chrome ou Edge, abra o site e use **Instalar app** |
+| iPhone e iPad | No Safari, **Compartilhar > Adicionar à Tela de Início** |
+| Mac com Safari | **Arquivo > Adicionar ao Dock** |
+| Windows, com instalador | Baixe o `.msi` na [versão mais recente](https://github.com/WattsBR/GAMES/releases/latest) |
+
+O instalador não tem assinatura digital, então o Windows pode mostrar um alerta. Também dá para baixar o repositório e abrir `index.html`.
+
+## Privacidade
+
+O GAMES não pede cadastro, não usa cookies e não envia a ninguém o que você digita. O site é hospedado no GitHub, que registra o endereço IP dos visitantes por segurança. Veja a [Política de privacidade](https://wattsbr.github.io/GAMES/privacidade.html), escrita de acordo com a LGPD.
+
+## Jogo responsável
+
+Aposte só o que pode perder. Não aposte para recuperar perdas ou pagar dívidas. Se o jogo estiver causando sofrimento, procure ajuda:
+
+- [Jogadores Anônimos](https://jogadoresanonimos.com.br/)
+- [CVV](https://cvv.org.br/), telefone 188
+- uma unidade de saúde do SUS
 
 ## Gerar o instalador
 
 Baixe e extraia o `wix314-binaries.zip` do [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) e rode no PowerShell:
 
 ```powershell
-.\installer\build.ps1 -Wix C:\caminho\do\wix -Versao 1.0.8
+.\installer\build.ps1 -Wix C:\caminho\do\wix -Versao 1.0.9
 ```
 
 O arquivo sai na pasta `dist`. Aumente a versão a cada publicação.
 
-## Créditos
+## Licença
 
-Fonte [Jost](https://github.com/indestructible-type/Jost), sob a licença [SIL OFL 1.1](assets/fontes/OFL.txt).
-
-## Aviso
-
-Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Proibido para menores de 18 anos.
+Código sob a [licença MIT](LICENSE). Fonte [Jost](https://github.com/indestructible-type/Jost) sob a [SIL OFL 1.1](assets/fontes/OFL.txt). Mega-Sena e CAIXA são marcas de seus titulares e não são cobertas por essas licenças.
