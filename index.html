@@ -36,7 +36,7 @@ main{max-width:1360px;margin:24px auto 0;padding:0 24px 32px;display:grid;grid-t
 h2,summary{color:var(--azul)}
 h2{font-size:1.15rem;line-height:1.3}
 .suave{color:var(--suave)}
-.topo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.topo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;min-height:42px}
 form{display:grid;gap:22px}
 label,legend{font-weight:600}
 .linha{display:flex;justify-content:space-between;align-items:baseline}
@@ -62,13 +62,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .principal:hover{background:#e6f5ee}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 #titulo:focus{outline:0}
+#aviso,#trava{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff4e0;font-size:.95rem;line-height:1.4}
+#aviso:empty,#trava:empty{display:none}
+#novidade{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 14px;background:#fff4e0}
+#novidade button{padding:6px 12px}
+#aviso button{display:block;margin-top:8px;padding:6px 12px}
 #erro{color:var(--erro);font-weight:600}
 #erro:empty{display:none}
 .volante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
 .volante span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:50%;font-size:clamp(.8rem,1.4vw,1rem);font-weight:600;color:var(--suave)}
 .volante .marcada{background:var(--verde);border-color:var(--verde);color:#fff;animation:marca .28s ease-out backwards}
 @keyframes marca{from{transform:scale(.4);opacity:0}}
-#legenda{margin-top:14px;font-size:.95rem}
+#sobras:not([hidden])~#cabe{grid-column:1/-1}
+.direita:has(>#sobras:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+.legenda{margin-top:14px;font-size:.95rem}
 .passos{display:flex;gap:6px}
 .passos button{width:42px;height:42px;padding:0;font-size:1.2rem;line-height:1}
 .rolagem{overflow-x:auto}
@@ -96,23 +103,26 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:1rem}
 footer a,.aceite a{color:var(--azul)}
 .aceite{font-size:.875rem;line-height:1.4;margin-top:-10px}
 [hidden]{display:none!important}
-@media(max-width:1200px){.direita{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1200px){.direita,.direita:has(>#sobras:not([hidden])){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){#instalar{display:none}.marca{flex-wrap:wrap}.instalacao{margin-left:0}.instalacao:not(:has(#instalarApp:not([hidden]))){display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.faixa{padding:14px}.marca img{width:64px;height:64px}.marca{gap:12px}.placa{width:100%;gap:12px}h1{flex:1;min-width:0;font-size:2rem}.instalacao{width:100%}h1 span{font-size:1.05rem}.cartao{padding:18px}.aposta{grid-template-columns:1fr auto;gap:8px}.aposta .dezenas{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="faixa"><div class="marca"><div class="placa"><img src="assets/logo.svg" alt=""><h1>GAMES <span>Gerador de Apostas <b>Mega-Sena</b></span></h1></div><div class="instalacao"><button type="button" id="instalarApp" hidden>Instalar app</button><a id="instalar" href="https://github.com/WattsBR/GAMES/releases/latest">Baixar para Windows</a></div></div></header>
+<div role="status"><div id="novidade" hidden><span>Há uma nova versão do GAMES. Ao atualizar, as apostas da tela são apagadas.</span><button type="button" id="atualizarApp">Atualizar agora</button></div></div>
 <main>
 <form class="cartao fio" id="form">
+  <div><label for="valor">Valor máximo</label>
+    <div class="dinheiro"><span class="suave">R$</span><input id="valor" type="number" inputmode="decimal" min="6" max="1000000" step="0.01" value="60" aria-describedby="erro aviso"></div>
+    <div class="atalhos" id="atalhos" role="group" aria-label="Valores sugeridos, sem sobra"></div>
+    <div id="aviso" role="status"></div>
+  </div>
   <div>
     <div class="linha"><label for="dezenas">Dezenas por aposta</label><output id="qtd" for="dezenas">06</output></div>
-    <input type="range" id="dezenas" min="6" max="20" value="6">
+    <input type="range" id="dezenas" min="6" max="20" value="6" aria-describedby="trava">
     <div class="pontas"><span>06</span><span id="preco"></span><span>20</span></div>
-  </div>
-  <div><label for="valor">Valor máximo</label>
-    <div class="dinheiro"><span class="suave">R$</span><input id="valor" type="number" inputmode="decimal" min="6" max="1000000" step="0.01" value="60" aria-describedby="erro"></div>
-    <div class="atalhos" id="atalhos" role="group" aria-label="Valores sugeridos, sem sobra"></div>
+    <div id="trava" role="status"></div>
   </div>
   <fieldset><legend>Como usar o valor</legend>
     <div class="modos"><label><input type="radio" name="modo" value="variavel" checked>Variável</label><label><input type="radio" name="modo" value="fixo">Fixo</label></div>
@@ -126,9 +136,14 @@ footer a,.aceite a{color:var(--azul)}
   <section class="cartao fio">
     <div class="topo"><h2 id="qual">Volante</h2><div class="passos" id="passos" hidden><button type="button" id="antes" aria-label="Aposta anterior">‹</button><button type="button" id="depois" aria-label="Próxima aposta">›</button></div></div>
     <div class="volante" id="volante"></div>
-    <p id="legenda" class="suave"></p>
+    <p id="legenda" class="legenda suave"></p>
   </section>
-  <section class="cartao fio"><h2>O que cabe no valor</h2>
+  <section class="cartao fio" id="sobras" hidden>
+    <div class="topo"><h2 id="qualSobra">Volante das sobras</h2><div class="passos" id="passosSobra" hidden><button type="button" id="antesSobra" aria-label="Sobra anterior">‹</button><button type="button" id="depoisSobra" aria-label="Próxima sobra">›</button></div></div>
+    <div class="volante" id="volanteSobra"></div>
+    <p id="legendaSobra" class="legenda suave"></p>
+  </section>
+  <section class="cartao fio" id="cabe"><h2>O que cabe no valor</h2>
     <div class="rolagem"><table id="plano"><thead><tr><th>Dezenas</th><th>Apostas</th><th>Jogos</th><th>Subtotal</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
     <p id="resumo" class="suave" aria-live="polite"></p>
   </section>
@@ -145,7 +160,7 @@ footer a,.aceite a{color:var(--azul)}
 <footer>
 <p><b>Jogue com responsabilidade.</b> Nenhum gerador aumenta a chance de ganhar. Aposte só o que pode perder. Se o jogo estiver causando sofrimento, ligue para o CVV: 188.</p>
 <p>Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Confira preços e regras nos canais oficiais. Proibido para menores de 18 anos.</p>
-<nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="https://github.com/WattsBR/GAMES/blob/main/LICENSE">Licença MIT</a></nav>
+<nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="https://github.com/WattsBR/GAMES/blob/main/LICENSE">Licença MIT</a><span id="versao"></span></nav>
 </footer>
 <script id="logica">
 const PRECO = 600; // centavos por jogo simples
@@ -221,6 +236,8 @@ function gerarApostas(plano) {
 }
 </script>
 <script>
+const VERSAO = '1.0.10'; // o instalador e a atualização automática leem este número
+const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
 const reais = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -228,26 +245,36 @@ const dois = n => String(n).padStart(2, '0');
 const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
 const linha = (cs, classe = '') => `<tr class="${classe}">${cs.map(c => `<td>${c}</td>`).join('')}</tr>`;
 const LOTE = 100;
-let plano, gerado = [], exibidas = 0, atual = -1;
+let plano, gerado = [], exibidas = 0, ajustado = '';
+const ehVariavel = () => document.querySelector('[name=modo]:checked').value === 'variavel';
 
-function marcar(i) {
-  atual = i;
-  const ap = gerado[i] || [];
-  $('volante').innerHTML = Array.from({ length: 60 }, (_, k) => {
+// Dois volantes: o das apostas do tamanho escolhido e o das sobras, com as apostas menores que completam o saldo.
+const principais = () => plano.itens.length ? plano.itens[0].quantidade : 0;
+const atual = { '': -1, Sobra: -1 };
+function pintar(sufixo, i, inicio, fim) {
+  atual[sufixo] = i;
+  const ap = gerado[i] || [], total = fim - inicio, sobra = sufixo === 'Sobra';
+  $('volante' + sufixo).innerHTML = Array.from({ length: 60 }, (_, k) => {
     const p = ap.indexOf(k + 1);
     return p < 0 ? `<span>${dois(k + 1)}</span>` : `<span class="marcada" style="animation-delay:${p * 35}ms">${dois(k + 1)}</span>`;
   }).join('');
-  $('qual').textContent = ap.length ? `Aposta ${num(i + 1)} de ${num(gerado.length)}` : 'Volante';
-  $('legenda').textContent = ap.length ? `Dezenas: ${ap.map(dois).join(', ')}` : 'As dezenas sorteadas aparecem marcadas aqui.';
-  $('passos').hidden = gerado.length < 2;
-  $('antes').disabled = i <= 0;
-  $('depois').disabled = i >= gerado.length - 1;
-  document.querySelectorAll('.aposta').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  $('qual' + sufixo).textContent = ap.length ? `${sobra ? 'Sobra' : 'Aposta'} ${num(i - inicio + 1)} de ${num(total)}` : sobra ? 'Volante das sobras' : 'Volante';
+  $('legenda' + sufixo).textContent = ap.length ? `${sobra ? `Aposta ${num(i + 1)} da lista. ` : ''}Dezenas: ${ap.map(dois).join(', ')}`
+    : sobra ? 'As apostas menores, que completam o saldo, aparecem aqui.' : 'As dezenas sorteadas aparecem marcadas aqui.';
+  $('passos' + sufixo).hidden = !ap.length || total < 2;
+  $('antes' + sufixo).disabled = i <= inicio;
+  $('depois' + sufixo).disabled = i >= fim - 1;
+}
+const noVolante = i => i === atual[''] || i === atual.Sobra;
+function marcar(i) {
+  const p = principais();
+  if (i < p) pintar('', i, 0, p); else pintar('Sobra', i, p, gerado.length);
+  document.querySelectorAll('.aposta').forEach(b => b.setAttribute('aria-pressed', noVolante(+b.dataset.i)));
 }
 
 function atualizar() {
   const n = +$('dezenas').value, centavos = Math.round(+$('valor').value * 100);
-  const variavel = document.querySelector('[name=modo]:checked').value === 'variavel';
+  const variavel = ehVariavel();
   const preco = jogosSimples(n) * PRECO;
   let erro = '';
   if (!(centavos >= PRECO)) erro = `Informe pelo menos ${reais(PRECO)}, o preço de um jogo simples.`;
@@ -261,6 +288,9 @@ function atualizar() {
   $('preco').textContent = `${reais(preco)} por aposta`;
   $('ajuda').textContent = variavel ? 'Completa o saldo com apostas de menos dezenas.' : 'Todas as apostas têm as mesmas dezenas. Pode sobrar saldo.';
   $('erro').textContent = erro;
+  $('aviso').innerHTML = erro ? '' : !plano.saldo ? ajustado : variavel
+    ? `${reais(centavos)} não é múltiplo de ${reais(PRECO)}. O valor será ajustado para ${reais(plano.custo)}.`
+    : `Vão sobrar ${reais(plano.saldo)}. Reduza o valor para ${reais(plano.custo)}, o preço de ${plural(plano.apostas, 'aposta', 'apostas')} de ${n} dezenas.<button type="button" value="${plano.custo / 100}">Usar ${reais(plano.custo)}</button>`;
   $('gerar').disabled = !!erro;
   $('plano').tBodies[0].innerHTML = plano.itens.map(i => linha([dois(i.dezenas), num(i.quantidade), num(i.jogos), reais(i.custo)])).join('');
   $('plano').tFoot.innerHTML = linha(['Total', num(plano.apostas), num(plano.jogos), reais(plano.custo)]);
@@ -270,29 +300,73 @@ function atualizar() {
     linha([dois(d), num(jogosSimples(d)), reais(jogosSimples(d) * PRECO), `1 em ${num(Math.round(TOTAL / jogosSimples(d)))}`], d === n ? 'atual' : '')).join('');
   $('resultado').hidden = true;
   gerado = [];
-  marcar(-1);
+  $('sobras').hidden = plano.itens.length < 2;
+  pintar('', -1, 0, 0);
+  pintar('Sobra', -1, 0, 0);
+}
+
+// O seletor para na maior aposta que o valor paga.
+const limiteDezenas = centavos => { let n = 6; while (n < 20 && jogosSimples(n + 1) * PRECO <= centavos) n++; return n; };
+function travar(mexeuNoValor) {
+  const n = +$('dezenas').value, centavos = Math.round(+$('valor').value * 100), limite = limiteDezenas(centavos);
+  if (!mexeuNoValor) $('trava').textContent = '';
+  if (n <= limite || (mexeuNoValor && !(centavos >= PRECO))) return;
+  $('dezenas').value = limite;
+  $('trava').textContent = centavos >= PRECO
+    ? `${mexeuNoValor ? `Dezenas reduzidas de ${dois(n)} para ${dois(limite)}` : 'Limite atingido'}: ${reais(centavos)} paga apostas de até ${limite} dezenas. Para ${limite + 1}, o valor mínimo é ${reais(jogosSimples(limite + 1) * PRECO)}.`
+    : 'Informe o valor máximo antes de escolher mais dezenas.';
+  atualizar();
+}
+
+// No modo variável, baixa o valor para o múltiplo de R$ 6,00 mais próximo.
+function ajustar() {
+  if (!ehVariavel() || $('erro').textContent || !plano.saldo) return;
+  ajustado = `Valor ajustado de ${reais(plano.custo + plano.saldo)} para ${reais(plano.custo)}, múltiplo de ${reais(PRECO)}.`;
+  $('valor').value = plano.custo / 100;
+  atualizar();
 }
 
 function mostrarMais() {
   $('lista').insertAdjacentHTML('beforeend', gerado.slice(exibidas, exibidas + LOTE).map((a, k) => {
     const i = exibidas + k, j = jogosSimples(a.length);
-    return `<li><button type="button" class="aposta" data-i="${i}" aria-pressed="${i === atual}"><b>Aposta ${num(i + 1)}</b><span class="dezenas">${a.map(d => `<i>${dois(d)}</i>`).join(' ')}</span><span class="custo">${reais(j * PRECO)}<small>${plural(j, 'jogo', 'jogos')}</small></span></button></li>`;
+    return `<li><button type="button" class="aposta" data-i="${i}" aria-pressed="${noVolante(i)}"><b>Aposta ${num(i + 1)}</b><span class="dezenas">${a.map(d => `<i>${dois(d)}</i>`).join(' ')}</span><span class="custo">${reais(j * PRECO)}<small>${plural(j, 'jogo', 'jogos')}</small></span></button></li>`;
   }).join(''));
   exibidas = Math.min(exibidas + LOTE, gerado.length);
   $('mais').hidden = exibidas >= gerado.length;
 }
 const texto = () => gerado.map(a => a.map(dois).join(' ')).join('\r\n');
 
-$('form').addEventListener('input', atualizar);
+$('form').addEventListener('input', e => {
+  ajustado = '';
+  if (e.target === $('dezenas')) travar();
+  else if (e.target === $('valor')) $('trava').textContent = '';
+  atualizar();
+});
+let apertado = false;
+addEventListener('pointerdown', () => { apertado = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { apertado = false; }, true);
+// Ajusta ao sair do campo. Se o destino é o botão de gerar, o envio faz o ajuste, para o botão não mudar de lugar no clique.
+$('valor').addEventListener('blur', e => { 
+  if (e.relatedTarget === $('gerar')) return;
+  const acertar = () => { travar(true); ajustar(); };
+  // Com o mouse apertado, espera soltar: o aviso empurra a tela e o clique cairia fora do alvo.
+  if (apertado) addEventListener('pointerup', () => setTimeout(acertar), { once: true });
+  else acertar();
+});
+$('aviso').addEventListener('click', e => {
+  if (e.target.value) { $('valor').value = e.target.value; $('trava').textContent = ''; atualizar(); $('valor').focus(); }
+});
 $('atalhos').addEventListener('click', e => {
   if (e.target.value) { const v = e.target.value;
-    $('valor').value = v; atualizar();
+    $('valor').value = v; ajustado = $('trava').textContent = ''; travar(true); atualizar();
     $('atalhos').querySelector(`[value="${v}"]`).focus(); // a lista foi refeita
   }
 });
 $('form').addEventListener('submit', e => {
   e.preventDefault();
+  travar(true);
   atualizar();
+  ajustar();
   if ($('gerar').disabled) return;
   const r = gerarApostas(plano), repetidos = plano.jogos - r.distintos;
   gerado = r.apostas; exibidas = 0;
@@ -301,13 +375,16 @@ $('form').addEventListener('submit', e => {
   $('chance').textContent = `Chance de Sena com o conjunto: 1 em ${num(Math.round(TOTAL / r.distintos))}.` +
     (repetidos ? ` ${plural(repetidos, 'jogo simples se repete', 'jogos simples se repetem')} entre as apostas e não ${repetidos === 1 ? 'conta' : 'contam'} duas vezes.` : '');
   marcar(0);
+  if (gerado.length > principais()) marcar(principais());
   mostrarMais();
   $('resultado').hidden = false;
   $('titulo').focus({ preventScroll: innerWidth > 820 });
 });
 $('lista').addEventListener('click', e => { const b = e.target.closest('.aposta'); if (b) marcar(+b.dataset.i); });
-$('antes').addEventListener('click', () => marcar(atual - 1));
-$('depois').addEventListener('click', () => marcar(atual + 1));
+for (const s of ['', 'Sobra']) {
+  $('antes' + s).addEventListener('click', () => marcar(atual[s] - 1));
+  $('depois' + s).addEventListener('click', () => marcar(atual[s] + 1));
+}
 $('mais').addEventListener('click', mostrarMais);
 $('copiar').addEventListener('click', async () => {
   let msg = 'Copiado';
@@ -332,6 +409,32 @@ $('instalarApp').addEventListener('click', () => {
   $('instalarApp').hidden = true;
 });
 if (location.protocol !== 'file:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+// Atualização automática: compara com a versão publicada. A cópia do instalador passa a usar o site.
+const local = location.protocol === 'file:';
+let emUso = false, ultimaBusca = 0;
+const maisNova = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0;
+const aplicarNova = () => local ? location.replace(SITE) : location.reload();
+async function buscarNova() {
+  if (Date.now() - ultimaBusca < 6e4) return;
+  ultimaBusca = Date.now();
+  let nova;
+  try {
+    const r = await fetch(local ? SITE : 'index.html', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    nova = r.ok && (await r.text()).match(/const VERSAO = '(\d+\.\d+\.\d+)'/)?.[1];
+  } catch { return; } // sem internet, continua com a versão atual
+  if (!nova || !maisNova(nova, VERSAO)) return;
+  // Só troca sozinho se não houver nada a perder, e uma única vez por versão.
+  if (emUso || (!local && sessionStorage.getItem('atualizou') === nova)) { $('novidade').hidden = false; return; }
+  if (!local) sessionStorage.setItem('atualizou', nova);
+  aplicarNova();
+}
+for (const t of ['input', 'click', 'keydown']) addEventListener(t, () => { emUso = true; }, { capture: true, once: true });
+$('atualizarApp').addEventListener('click', aplicarNova);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) buscarNova(); });
+setInterval(buscarNova, 36e5);
+$('versao').textContent = `Versão ${VERSAO}`;
+buscarNova();
 atualizar();
 </script>
 </body>

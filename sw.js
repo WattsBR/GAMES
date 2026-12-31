@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const r = await fetch(e.request);
+      const r = await fetch(e.request, { cache: 'no-cache' }); // confere com o servidor, sem esperar o cache expirar
       if (r.ok) e.waitUntil(cache.put(e.request, r.clone()));
       return r;
     } catch (erro) {

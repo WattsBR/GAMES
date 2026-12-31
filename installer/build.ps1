@@ -1,10 +1,14 @@
 ﻿# Gera dist\GAMES-<versão>.msi. Requer os binários do WiX 3.14 (wix314-binaries.zip).
 # Uso: .\installer\build.ps1 -Wix C:\caminho\do\wix
-param([Parameter(Mandatory)][string]$Wix, [string]$Versao = '1.0.9')
+param([Parameter(Mandatory)][string]$Wix, [string]$Versao)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 Push-Location (Split-Path $PSScriptRoot)
 try {
+  # A versão vem do index.html, para o instalador e a atualização automática usarem o mesmo número.
+  $noApp = [regex]::Match((Get-Content index.html -Raw), "const VERSAO = '([\d.]+)'").Groups[1].Value
+  if (-not $Versao) { $Versao = $noApp }
+  if (-not $noApp -or $Versao -ne $noApp) { throw "Versão $Versao diferente da indicada no index.html ($noApp)" }
   New-Item -ItemType Directory -Force dist\obj | Out-Null
   $logo = [Drawing.Image]::FromFile("$PWD\assets\logo.png")
   function New-Tela($arquivo, $w, $h, $faixa, $x, $y, $lado) {
