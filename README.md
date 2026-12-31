@@ -16,7 +16,7 @@ Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quanta
 - Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
 - Copia as apostas ou baixa em TXT.
 - Funciona sem internet depois da primeira visita.
-- Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar.
+- Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.
 
 O preço de R$ 6,00 é o usado em dezembro de 2026. Confira o valor atual nos canais oficiais antes de apostar.
 

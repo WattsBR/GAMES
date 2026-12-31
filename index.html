@@ -114,6 +114,8 @@ footer{max-width:1360px;margin:auto;padding:0 24px 40px;font-size:.9rem;color:va
 footer p{margin-bottom:10px;max-width:95ch}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:1rem}
 footer a,.aceite a{color:var(--azul)}
+footer button{padding:0;border:0;border-radius:3px;background:none;font-weight:400;text-decoration:underline}
+footer button:hover{background:none}
 .aceite{font-size:.875rem;line-height:1.4;margin-top:-10px}
 [hidden]{display:none!important}
 @media(max-width:1200px){.direita,.direita:has(>#sobras:not([hidden])){grid-template-columns:minmax(0,1fr)}}
@@ -173,7 +175,7 @@ footer a,.aceite a{color:var(--azul)}
 <footer>
 <p><b>Jogue com responsabilidade.</b> Nenhum gerador aumenta a chance de ganhar. Aposte só o que pode perder. Se o jogo estiver causando sofrimento, ligue para o CVV: 188.</p>
 <p>Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Confira preços e regras nos canais oficiais. Proibido para menores de 18 anos.</p>
-<nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="https://github.com/WattsBR/GAMES/blob/main/LICENSE">Licença MIT</a><span id="versao"></span></nav>
+<nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="https://github.com/WattsBR/GAMES/blob/main/LICENSE">Licença MIT</a><span><span id="versao"></span> · <button type="button" id="procurar">Procurar atualização</button> <span id="procura" role="status"></span></span></nav>
 </footer>
 <script id="logica">
 const PRECO = 600; // centavos por jogo simples
@@ -249,7 +251,7 @@ function gerarApostas(plano) {
 }
 </script>
 <script>
-const VERSAO = '1.0.10'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.0.11'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -428,24 +430,31 @@ const local = location.protocol === 'file:';
 let emUso = false, ultimaBusca = 0;
 const maisNova = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0;
 const aplicarNova = () => local ? location.replace(SITE) : location.reload();
-async function buscarNova() {
-  if (Date.now() - ultimaBusca < 6e4) return;
+// Pelo link do rodapé, confere na hora e devolve a mensagem para mostrar.
+async function buscarNova(pedida = false) {
+  if (!pedida && Date.now() - ultimaBusca < 6e4) return;
   ultimaBusca = Date.now();
   let nova;
   try {
     const r = await fetch(local ? SITE : 'index.html', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
     nova = r.ok && (await r.text()).match(/const VERSAO = '(\d+\.\d+\.\d+)'/)?.[1];
-  } catch { return; } // sem internet, continua com a versão atual
-  if (!nova || !maisNova(nova, VERSAO)) return;
+  } catch {} // sem internet, continua com a versão atual
+  if (!nova) return 'Não foi possível conferir. Verifique a internet.';
+  if (!maisNova(nova, VERSAO)) return 'Você já usa a versão mais recente.';
+  if (pedida && !gerado.length) { aplicarNova(); return 'Atualizando…'; }
   // Só troca sozinho se não houver nada a perder, e uma única vez por versão.
-  if (emUso || (!local && sessionStorage.getItem('atualizou') === nova)) { $('novidade').hidden = false; return; }
+  if (emUso || (!local && sessionStorage.getItem('atualizou') === nova)) { $('novidade').hidden = false; if (pedida) $('atualizarApp').focus(); return ''; }
   if (!local) sessionStorage.setItem('atualizou', nova);
   aplicarNova();
 }
 for (const t of ['input', 'click', 'keydown']) addEventListener(t, () => { emUso = true; }, { capture: true, once: true });
 $('atualizarApp').addEventListener('click', aplicarNova);
+$('procurar').addEventListener('click', async () => {
+  $('procura').textContent = 'Procurando…';
+  $('procura').textContent = await buscarNova(true) || '';
+});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) buscarNova(); });
-setInterval(buscarNova, 36e5);
+setInterval(() => buscarNova(), 36e5);
 $('versao').textContent = `Versão ${VERSAO}`;
 buscarNova();
 atualizar();
