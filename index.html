@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GAMES - Gerador de Apostas Mega-Sena</title>
 <meta name="description" content="Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula os jogos e sorteia os números.">
-<meta name="theme-color" content="#063d29">
+<meta name="theme-color" content="#005ca9">
 <link rel="icon" href="assets/logo.ico" sizes="any">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icone-apple-180.png">
 <style>
-:root{color-scheme:light;--noite:#063d29;--verde:#0b7a4b;--claro:#e0f3e8;--ouro:#ffc53d;--fundo:#f0f5f1;--papel:#fff;--tinta:#10261b;--suave:#4c6456;--linha:#d3dfd7;--erro:#a32a1c}
+:root{color-scheme:light;--azul:#005ca9;--azul-escuro:#00447d;--verde:#0b7a4b;--claro:#e1eefa;--ouro:#ffc53d;--fundo:#f1f5f9;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,p,ol,fieldset{margin:0;padding:0}
-.faixa{background:var(--noite);color:#fff;padding:26px 24px 104px}
+.faixa{background:var(--azul);color:#fff;padding:26px 24px 104px}
 .marca{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px}
 .marca img{width:72px;height:72px;flex:none}
 h1{color:#f9b000;font-size:2.5rem;line-height:1;font-weight:800;letter-spacing:-.02em}
-h1 span{display:block;font-size:1.05rem;line-height:1.4;font-weight:400;letter-spacing:0;color:#c5e3d2;margin-top:6px}
+h1 span{display:block;font-size:1.05rem;line-height:1.4;font-weight:400;letter-spacing:0;color:#e3effa;margin-top:6px}
 .instalacao{margin-left:auto;display:flex;gap:10px}
-#instalar,#instalarApp{background:none;color:#fff;font-weight:600;text-decoration:none;border:1.5px solid #7fb598;border-radius:10px;padding:9px 15px;white-space:nowrap}
-#instalar:hover,#instalarApp:hover{background:var(--verde)}
+#instalar,#instalarApp{background:none;color:#fff;font-weight:600;text-decoration:none;border:1.5px solid #9cc4e6;border-radius:10px;padding:9px 15px;white-space:nowrap}
+#instalar:hover,#instalarApp:hover{background:var(--azul-escuro)}
 main{max-width:1248px;margin:-80px auto 0;padding:0 24px 32px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
 .direita{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
-.cartao{background:var(--papel);border-radius:16px;padding:22px;box-shadow:0 1px 2px #0a2c1c1a,0 8px 24px #0a2c1c14;min-width:0}
+.cartao{background:var(--papel);border-radius:16px;padding:22px;box-shadow:0 1px 2px #0a1f331a,0 8px 24px #0a1f3314;min-width:0}
 .largo{grid-column:1/-1}
 h2{font-size:1.15rem;line-height:1.3}
 .suave{color:var(--suave)}
@@ -33,26 +33,26 @@ h2{font-size:1.15rem;line-height:1.3}
 form{display:grid;gap:22px}
 label,legend{font-weight:600}
 .linha{display:flex;justify-content:space-between;align-items:baseline}
-output{font-size:2.6rem;line-height:1;font-weight:800;color:var(--verde)}
-input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--verde);cursor:pointer}
+output{font-size:2.6rem;line-height:1;font-weight:800;color:var(--azul)}
+input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul);cursor:pointer}
 .pontas{display:flex;justify-content:space-between;font-size:.875rem;color:var(--suave)}
-.dinheiro{display:flex;align-items:center;margin-top:6px;border:1.5px solid #7f9788;border-radius:10px;padding-left:14px}
-.dinheiro:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px #0b7a4b33}
+.dinheiro{display:flex;align-items:center;margin-top:6px;border:1.5px solid #7b91a3;border-radius:10px;padding-left:14px}
+.dinheiro:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px #005ca933}
 .dinheiro input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.4rem;font-weight:700;color:inherit;padding:9px 12px}
 .atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .atalhos button{flex:1 0 auto;min-width:52px;padding:6px 8px;font-size:.9rem;border-color:var(--linha);color:var(--tinta)}
 fieldset{border:0;min-width:0}
-.modos{display:grid;grid-template-columns:1fr 1fr;background:#e6eee9;border-radius:10px;padding:4px;margin-top:6px}
+.modos{display:grid;grid-template-columns:1fr 1fr;background:#e4ecf3;border-radius:10px;padding:4px;margin-top:6px}
 .modos label{position:relative;text-align:center;padding:8px 4px;border-radius:7px;cursor:pointer;color:var(--suave)}
 .modos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.modos label:has(:checked){background:#fff;color:var(--tinta);box-shadow:0 1px 3px #0a2c1c33}
+.modos label:has(:checked){background:#fff;color:var(--tinta);box-shadow:0 1px 3px #0a1f3333}
 .modos label:has(:focus-visible){outline:3px solid var(--ouro)}
 #ajuda{font-size:.9rem;margin-top:8px;min-height:2.8em}
-button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;transition:background .15s}
+button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1.5px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;transition:background .15s}
 button:hover{background:var(--claro)}
 button:disabled{opacity:.4;cursor:not-allowed}
-.principal{background:var(--ouro);border-color:var(--ouro);color:#2b1f00;font-size:1.15rem;font-weight:700;padding:14px}
-.principal:hover{background:#ffb60f}
+.principal{background:var(--azul);border-color:var(--azul);color:#fff;font-size:1.15rem;font-weight:700;padding:14px}
+.principal:hover{background:var(--azul-escuro)}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 #titulo:focus{outline:0}
 #erro{color:var(--erro);font-weight:600}
