@@ -4,6 +4,8 @@ Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quanta
 
 **Usar no navegador:** https://wattsbr.github.io/GAMES/
 
+**Instalar no Windows:** baixe o arquivo `.msi` na [versão mais recente](https://github.com/WattsBR/GAMES/releases/latest). O instalador não tem assinatura digital, então o Windows pode mostrar um alerta.
+
 ## O que faz
 
 - Sorteia de 6 a 20 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
@@ -13,6 +15,16 @@ Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quanta
 - Copia as apostas ou baixa em TXT.
 
 Para usar sem internet, baixe o repositório e abra `index.html`. Não precisa instalar nada.
+
+## Gerar o instalador
+
+Baixe e extraia o `wix314-binaries.zip` do [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) e rode no PowerShell:
+
+```powershell
+.\installer\build.ps1 -Wix C:\caminho\do\wix -Versao 1.0.0
+```
+
+O arquivo sai na pasta `dist`. Aumente a versão a cada publicação.
 
 ## Aviso
 
