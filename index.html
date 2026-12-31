@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#063d29">
 <link rel="icon" href="assets/logo.ico" sizes="any">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icone-apple-180.png">
 <style>
 :root{color-scheme:light;--noite:#063d29;--verde:#0b7a4b;--claro:#e0f3e8;--ouro:#ffc53d;--fundo:#f0f5f1;--papel:#fff;--tinta:#10261b;--suave:#4c6456;--linha:#d3dfd7;--erro:#a32a1c}
 *{box-sizing:border-box}
@@ -18,8 +20,9 @@ h1,h2,p,ol,fieldset{margin:0;padding:0}
 .marca img{width:72px;height:72px;flex:none}
 h1{font-size:2.5rem;line-height:1;font-weight:800;letter-spacing:-.02em}
 h1 span{display:block;font-size:1.05rem;line-height:1.4;font-weight:400;letter-spacing:0;color:#c5e3d2;margin-top:6px}
-#instalar{margin-left:auto;color:#fff;font-weight:600;text-decoration:none;border:1.5px solid #7fb598;border-radius:10px;padding:9px 15px;white-space:nowrap}
-#instalar:hover{background:var(--verde)}
+.instalacao{margin-left:auto;display:flex;gap:10px}
+#instalar,#instalarApp{background:none;color:#fff;font-weight:600;text-decoration:none;border:1.5px solid #7fb598;border-radius:10px;padding:9px 15px;white-space:nowrap}
+#instalar:hover,#instalarApp:hover{background:var(--verde)}
 main{max-width:1248px;margin:-80px auto 0;padding:0 24px 32px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
 .direita{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
 .cartao{background:var(--papel);border-radius:16px;padding:22px;box-shadow:0 1px 2px #0a2c1c1a,0 8px 24px #0a2c1c14;min-width:0}
@@ -83,12 +86,12 @@ summary{cursor:pointer;font-weight:600;font-size:1.15rem}
 footer{max-width:1248px;margin:auto;padding:0 24px 40px;font-size:.9rem;color:var(--suave)}
 [hidden]{display:none!important}
 @media(max-width:1080px){.direita{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:780px){#instalar{display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.faixa{padding:20px 14px 100px}.marca img{width:58px;height:58px}h1{font-size:2rem}h1 span{font-size:.95rem}.cartao{padding:18px}.aposta{grid-template-columns:1fr auto;gap:8px}.aposta .dezenas{grid-column:1/-1;grid-row:2}}
+@media(max-width:780px){#instalar{display:none}.marca{flex-wrap:wrap}.instalacao{margin-left:0}.instalacao:not(:has(#instalarApp:not([hidden]))){display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.faixa{padding:20px 14px 100px}.marca img{width:58px;height:58px}h1{font-size:2rem}h1 span{font-size:.95rem}.cartao{padding:18px}.aposta{grid-template-columns:1fr auto;gap:8px}.aposta .dezenas{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="faixa"><div class="marca"><img src="assets/logo.svg" alt=""><h1>GAMES <span>Gerador de Apostas Mega-Sena</span></h1><a id="instalar" href="https://github.com/WattsBR/GAMES/releases/latest">Baixar para Windows</a></div></header>
+<header class="faixa"><div class="marca"><img src="assets/logo.svg" alt=""><h1>GAMES <span>Gerador de Apostas Mega-Sena</span></h1><div class="instalacao"><button type="button" id="instalarApp" hidden>Instalar app</button><a id="instalar" href="https://github.com/WattsBR/GAMES/releases/latest">Baixar para Windows</a></div></div></header>
 <main>
 <form class="cartao" id="form">
   <div>
@@ -301,7 +304,18 @@ $('baixar').addEventListener('click', () => {
   a.href = url; a.download = 'apostas-mega-sena.txt'; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-$('instalar').hidden = location.protocol === 'file:'; // a versão instalada não precisa do link
+// Quem já instalou (MSI ou PWA) não precisa dos botões de instalação.
+$('instalar').hidden = location.protocol === 'file:' || matchMedia('(display-mode: standalone)').matches;
+let convite;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; $('instalarApp').hidden = false; });
+addEventListener('appinstalled', () => { $('instalarApp').hidden = true; });
+$('instalarApp').addEventListener('click', () => {
+  if (!convite) return;
+  convite.prompt();
+  convite = null; // cada convite só pode ser usado uma vez
+  $('instalarApp').hidden = true;
+});
+if (location.protocol !== 'file:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 atualizar();
 </script>
 </body>

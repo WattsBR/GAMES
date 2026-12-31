@@ -4,7 +4,15 @@ Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quanta
 
 **Usar no navegador:** https://wattsbr.github.io/GAMES/
 
-**Instalar no Windows:** baixe o arquivo `.msi` na [versão mais recente](https://github.com/WattsBR/GAMES/releases/latest). O instalador não tem assinatura digital, então o Windows pode mostrar um alerta.
+**Instalar como app em qualquer sistema (PWA):** abra o site e
+
+- no Chrome ou Edge (Windows, macOS, Linux e Android), clique em **Instalar app** ou use a opção de instalar no menu do navegador;
+- no iPhone ou iPad, abra no Safari e toque em **Compartilhar > Adicionar à Tela de Início**;
+- no Safari do Mac, use **Arquivo > Adicionar ao Dock**.
+
+Depois da primeira visita, funciona sem internet.
+
+**Instalar no Windows com MSI:** baixe o arquivo `.msi` na [versão mais recente](https://github.com/WattsBR/GAMES/releases/latest). O instalador não tem assinatura digital, então o Windows pode mostrar um alerta.
 
 ## O que faz
 
