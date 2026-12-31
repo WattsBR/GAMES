@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icone-apple-180.png">
 <style>
-:root{color-scheme:light;--azul:#005ca9;--azul-escuro:#00447d;--verde:#0b7a4b;--claro:#e1eefa;--ouro:#ffc53d;--fundo:#f1f5f9;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c}
+:root{color-scheme:light;--azul:#005ca9;--azul-escuro:#00447d;--claro:#e1eefa;--ouro:#ffc53d;--fundo:#f1f5f9;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,p,ol,fieldset{margin:0;padding:0}
@@ -59,7 +59,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #erro:empty{display:none}
 .volante{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
 .volante span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:50%;font-size:.875rem;font-weight:600;color:var(--suave)}
-.volante .marcada{background:var(--verde);border-color:var(--verde);color:#fff;animation:marca .28s ease-out backwards}
+.volante .marcada{background:var(--azul);border-color:var(--azul);color:#fff;animation:marca .28s ease-out backwards}
 @keyframes marca{from{transform:scale(.4);opacity:0}}
 #legenda{margin-top:14px;font-size:.95rem}
 .passos{display:flex;gap:6px}
@@ -78,7 +78,7 @@ ol{list-style:none;margin-top:14px}
 .aposta[aria-pressed=true]{background:var(--claro);border-radius:10px;border-color:transparent}
 .aposta b{font-weight:600}
 .dezenas{display:flex;flex-wrap:wrap;gap:5px}
-.dezenas i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:.95rem}
+.dezenas i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:.95rem}
 .custo{text-align:right}
 .custo small{display:block;font-size:.875rem;color:var(--suave)}
 #mais{margin-top:14px}
