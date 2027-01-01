@@ -102,6 +102,8 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 .modos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .modos label:has(:checked){background:var(--ativo);color:var(--tinta);box-shadow:0 1px 3px #0a1f3333}
 .modos label:has(:focus-visible){outline:3px solid var(--laranja)}
+@media screen{[data-tema=escuro] .modos{gap:3px}[data-tema=escuro] .modos label{box-shadow:inset 0 0 0 1.5px var(--linha)}} /* o mesmo fio da faixa de valores, sem ocupar espaço */
+@media screen and (max-width:480px){[data-tema=escuro] .modos{grid-template-columns:repeat(3,auto)}} /* folga igual entre o texto e o fio */
 #criterio{font-size:.85rem;margin-top:6px}
 #ajuda{font-size:.9rem;margin-top:8px;min-height:2.8em}
 button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1.5px solid var(--azul);background:var(--papel);color:var(--azul);cursor:pointer;transition:background .15s}
@@ -396,7 +398,7 @@ function gerarApostas(plano) {
 }
 </script>
 <script>
-const VERSAO = '1.1.1'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.1.2'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
