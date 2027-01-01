@@ -30,6 +30,9 @@ addEventListener('storage', aplicarTema);
 body{margin:0;background:var(--fundo);color:var(--tinta);font:1.125rem/1.6 Jost,"Segoe UI",system-ui,sans-serif}
 header{background:var(--papel);border-bottom:1px solid var(--linha);padding:16px 24px}
 header a{display:flex;align-items:center;gap:14px;max-width:760px;margin:auto;color:var(--verde);font-size:2rem;font-weight:800;line-height:1;text-decoration:none}
+/* Completa a ponta de cima do G, para o corte ficar na horizontal, como no logo. */
+header span{position:relative}
+header span::before{content:"";position:absolute;left:.57em;top:.28em;width:.22em;height:.104em;background:currentColor;clip-path:polygon(4.1% 100.0%,4.5% 76.9%,13.6% 57.7%,77.3% 9.6%,80.7% 10.6%,83.6% 18.3%,88.6% 38.5%,92.3% 57.7%,95.0% 76.9%,97.3% 100.0%);print-color-adjust:exact;-webkit-print-color-adjust:exact}
 header img{width:60px;height:60px}
 main{max-width:808px;margin:auto;padding:32px 24px 24px}
 h1{font-size:2.2rem;line-height:1.15;margin:0;color:var(--azul)}
@@ -41,7 +44,7 @@ footer{max-width:808px;margin:auto;padding:16px 24px 40px;border-top:1px solid v
 </style>
 </head>
 <body>
-<header><a href="index.html"><img src="assets/logo.svg" alt="">GAMES</a></header>
+<header><a href="index.html"><img src="assets/logo.svg" alt=""><span>GAMES</span></a></header>
 <main>
 <h1>Política de privacidade</h1>
 <p class="data">Em vigor desde 31 de dezembro de 2026</p>
