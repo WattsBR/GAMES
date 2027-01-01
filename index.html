@@ -102,7 +102,9 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 .dinheiro input:not(:focus):has(+#formatado:not(:empty)){color:transparent}
 .dinheiro input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.3rem;font-weight:700;color:inherit;padding:4px 12px}
 .atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.atalhos button[aria-pressed=true]{background:var(--claro);border-color:var(--azul)!important}
 .atalhos button{flex:1 0 auto;min-width:52px;padding:6px 8px;font-size:.9rem;border-color:var(--linha);color:var(--tinta)}
+#valor::placeholder{color:var(--suave);opacity:1;font-weight:400}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--trilho);border-radius:10px;padding:4px}
 .modos label{position:relative;text-align:center;padding:5px 2px;border-radius:7px;cursor:pointer;color:var(--suave)}
 .modos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -219,7 +221,7 @@ footer button:hover{background:none}
 <div class="fixo">
 <header class="faixa"><div class="marca"><div class="placa"><img src="assets/logo.svg" alt=""><h1><i>GA</i>MES <span>Gerador de Apostas <b>Mega-Sena</b></span></h1><button type="button" id="tema"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div><div class="instalacao"><button type="button" id="instalarApp" hidden>Instalar app</button><a id="instalar" href="https://github.com/WattsBR/GAMES/releases/latest">Baixar para Windows</a></div></div></header>
 <section id="controles" aria-label="Valor e forma de uso"><div>
-  <label for="valor">Valor máximo</label><div class="dinheiro"><span class="suave">R$</span><span class="numero"><input id="valor" form="form" type="number" inputmode="decimal" min="6" max="1000000" step="6" value="60" aria-describedby="erro aviso"><span id="formatado" aria-hidden="true"></span></span></div>
+  <label for="valor">Valor máximo</label><div class="dinheiro"><span class="suave">R$</span><span class="numero"><input id="valor" form="form" type="number" inputmode="decimal" min="6" max="1000000" step="6" placeholder="0,00" aria-describedby="erro aviso"><span id="formatado" aria-hidden="true"></span></span></div>
   <span class="rotulo" id="rotuloModos">Como usar o dinheiro</span><div class="modos" role="radiogroup" aria-labelledby="rotuloModos" aria-describedby="ajuda"><label><input form="form" type="radio" name="modo" value="escolher">Escolher</label><label><input form="form" type="radio" name="modo" value="fixo">Fixar</label><label><input form="form" type="radio" name="modo" value="variavel" checked>Distribuir</label></div>
   <p id="erro" role="alert"></p><div id="aviso" role="status"></div>
 </div></section>
@@ -227,12 +229,12 @@ footer button:hover{background:none}
 <div role="status"><div id="novidade" hidden><span>Há uma nova versão do GAMES. Ao atualizar, as apostas da tela são apagadas.</span><button type="button" id="atualizarApp">Atualizar agora</button></div></div>
 <main>
 <form class="cartao fio" id="form" novalidate autocomplete="off">
-  <div><b class="rotulo">Faixa de valores</b>
-    <div class="atalhos" id="atalhos" role="group" aria-label="Faixa de valores, sem sobra" aria-describedby="criterio"></div>
-    <p id="criterio" class="suave"></p>
+  <div><div id="inicio"><b class="rotulo" id="rotuloFaixa">Faixa de valores</b>
+    <div class="atalhos" id="atalhos" role="group" aria-labelledby="rotuloFaixa" aria-describedby="criterio"></div>
+    <p id="criterio" class="suave">Digite o valor máximo ou toque em um dos valores.</p></div>
     <p id="ajuda" class="suave"></p>
   </div>
-  <div>
+  <div id="escolhaDezenas">
     <div class="linha"><label for="dezenas">Dezenas por aposta</label><output id="qtd" for="dezenas">06</output></div>
     <input type="range" id="dezenas" min="6" max="12" value="6" aria-describedby="pontas trava">
     <table class="legenda-dezenas" id="pontas"><tbody></tbody></table>
@@ -404,7 +406,7 @@ function gerarApostas(plano) {
 }
 </script>
 <script>
-const VERSAO = '1.1.4'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.1.5'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -449,17 +451,38 @@ function marcar(i) {
   document.querySelectorAll('.aposta').forEach(b => b.setAttribute('aria-pressed', noVolante(+b.dataset.i)));
 }
 
+// Regra do GAMES: o GAMES simula, não sugere apostas, e nunca oferece valor acima do máximo escolhido pela pessoa.
+// O valor digitado é o teto. Tocar na faixa só alterna entre valores até ele, e o próprio teto continua na lista.
+let teto = null; // em centavos; null enquanto a pessoa não digita um valor
+const lerTeto = () => { teto = $('valor').value ? Math.round(+$('valor').value * 100) : null; };
+function valoresDaFaixa() {
+  if (teto === null) return [6, 12, 30, 60, 120];
+  const cabem = teto > MAXIMO ? 0 : Math.floor(teto / PRECO);
+  if (cabem < 1) return [];
+  return [...[1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].filter(q => q < cabem), cabem].slice(-5).map(q => q * PRECO / 100);
+}
+function mostrarFaixa(centavos, vazio) {
+  const valores = valoresDaFaixa();
+  $('inicio').hidden = !valores.length;
+  $('atalhos').innerHTML = valores.map(v => `<button type="button" value="${v}" aria-pressed="${v * 100 === centavos}">${num(v)}</button>`).join('');
+  $('criterio').textContent = vazio ? 'Digite o valor máximo ou toque em um dos valores.'
+    : teto === null ? 'Toque em outro valor para ver as possibilidades dele.' : 'Valores até o máximo que você digitou. Toque para ver as possibilidades de cada um.';
+}
+
 function atualizar() {
   const n = +$('dezenas').value, centavos = Math.round(+$('valor').value * 100);
   const variavel = modoAtual() === 'variavel', escolher = modoAtual() === 'escolher';
   const preco = jogosSimples(n) * PRECO;
   $('formatado').textContent = $('valor').value && (centavos / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
   $('formatado').classList.toggle('longo', $('formatado').textContent.length > 8);
+  // Sem valor máximo, a tela não mostra o seletor, as tabelas nem o botão de gerar. Texto que não é número conta como erro.
+  const vazio = !$('valor').value && !$('valor').validity.badInput;
   let erro = '';
-  if (!(centavos >= PRECO)) erro = `Informe pelo menos ${reais(PRECO)}, o preço de um jogo simples.`;
+  if (vazio);
+  else if (!(centavos >= PRECO)) erro = `Informe pelo menos ${reais(PRECO)}, o preço de um jogo simples.`;
   else if (centavos > MAXIMO) erro = `O limite deste gerador é ${reais(MAXIMO)}.`;
   else if (modoAtual() === 'fixo' && centavos < preco) erro = `Uma aposta de ${n} dezenas custa ${reais(preco)}. Escolha menos dezenas.`;
-  const valido = !erro;
+  const valido = !erro && !vazio;
   // O seletor só vai até onde o valor paga. Durante a digitação, não derruba as dezenas já escolhidas.
   $('dezenas').max = Math.max(n, limiteDezenas(centavos));
   const limite = limiteDezenas(centavos);
@@ -478,12 +501,8 @@ function atualizar() {
   if (complemento) plano = somarPlano([...plano.itens, ...complemento.map(([d, q]) => ({ dezenas: d, quantidade: q, jogos: q * jogosSimples(d), custo: q * jogosSimples(d) * PRECO }))], centavos);
   $('verPossibilidades').hidden = !escolher || !valido;
   mostrarPossibilidades(valido);
-  // Regra do GAMES: o GAMES simula, não sugere apostas, e nunca oferece valor acima do máximo escolhido pela pessoa.
-  // Sem sobra: múltiplos do preço da aposta no Fixar e de R$ 6,00 nos outros modos. O último é o maior que cabe.
-  const unidade = modoAtual() === 'fixo' ? preco : PRECO, cabem = valido ? Math.floor(centavos / unidade) : 0;
-  const simulaveis = (cabem ? [...[1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].filter(q => q < cabem), cabem] : []).slice(-5).map(q => q * unidade / 100);
-  $('atalhos').innerHTML = simulaveis.map(v => `<button type="button" value="${v}">${num(v)}</button>`).join('');
-  $('criterio').textContent = !simulaveis.length ? 'Digite o valor máximo para ver a faixa de valores.' : variavel || escolher ? 'Valores sem sobra. Ao tocar, o seletor vai para a maior aposta que o valor paga.' : `Valores exatos para apostas de ${n} dezenas.`;
+  mostrarFaixa(centavos, vazio);
+  $('escolhaDezenas').hidden = vazio;
   $('qtd').textContent = dois(n);
   $('ajuda').textContent = escolher ? 'Você decide, na tabela de possibilidades, quantas apostas quer e quantas dezenas em cada uma. Depois de gerar, toque em uma aposta para trocar, no volante, as dezenas dela. A quantidade de dezenas não é alterada.' : variavel ? 'Distribui o valor: completa o saldo com apostas de menos dezenas.' : 'Nesta opção todas as apostas têm a mesma quantidade de dezenas. Se sobrar algum valor, serão mostradas as possibilidades de apostas para completar o valor máximo.';
   $('erro').textContent = erro;
@@ -493,7 +512,7 @@ function atualizar() {
   $('avisoSobra').innerHTML = erro || centavos % PRECO || modoAtual() !== 'fixo' || !plano.saldo ? ''
     : `Vão sobrar ${reais(plano.saldo)}.<div><button type="button" value="${plano.custo / 100}">Reduzir para ${reais(plano.custo)}</button><button type="button" id="verCompletar">Ver como completar</button></div>`;
   // No Escolher, cada linha da tabela tem o seu botão, e o aviso de idade e termos fica junto deles.
-  $('gerar').hidden = $('aceite').hidden = $('cabe').hidden = escolher;
+  $('gerar').hidden = $('aceite').hidden = $('cabe').hidden = escolher || vazio;
   $('aceiteTabela').hidden = !escolher;
   $('gerar').disabled = !!erro || !plano.apostas;
   $('plano').tBodies[0].innerHTML = plano.itens.map(i => linha([num(i.quantidade), i.dezenas, num(i.jogos), reais(i.custo)])).join('');
@@ -629,7 +648,7 @@ const mudou = e => {
   ajustado = '';
   complemento = null;
   if (e.target === $('dezenas') || e.target === $('valor')) { escolheu = false; $('trava').textContent = ''; }
-  if (e.target === $('valor')) acompanhar();
+  if (e.target === $('valor')) { lerTeto(); acompanhar(); }
   atualizar();
 };
 for (const id of ['form', 'controles']) $(id).addEventListener('input', mudou);
@@ -675,10 +694,14 @@ $('tabelaPossibilidades').tBodies[0].addEventListener('click', e => {
   if (gerado.length) naTela = chave;
 });
 $('atalhos').addEventListener('click', e => {
-  if (e.target.value) { const v = e.target.value;
-    $('valor').value = v; complemento = null; escolheu = false; ajustado = $('trava').textContent = ''; if (modoAtual() !== 'fixo') acompanhar(); travar(); atualizar();
-    $('atalhos').querySelector(`[value="${v}"]`).focus(); // a lista foi refeita
-  }
+  const v = e.target.value;
+  if (!v || +v === +$('valor').value) return; // tocar no valor em uso não descarta as apostas da tela
+  guardarGerada();
+  $('valor').value = v;
+  complemento = null; escolheu = false; ajustado = $('trava').textContent = '';
+  acompanhar();
+  atualizar();
+  $('atalhos').querySelector(`[value="${v}"]`).focus({ preventScroll: true }); // a lista foi refeita
 });
 function gerar() {
   travar();
@@ -787,6 +810,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) busc
 setInterval(() => buscarNova(), 36e5);
 $('versao').textContent = `Versão ${VERSAO}`;
 buscarNova();
+lerTeto();
 acompanhar();
 // A faixa fixa muda de altura com os avisos: a rolagem até um quadro precisa parar abaixo dela.
 function medirFaixa() {

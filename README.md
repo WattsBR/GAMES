@@ -17,7 +17,7 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 ## O que faz
 
 - Sorteia de 6 a 12 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
-- Mostra uma **Faixa de valores** para simular, sempre sem sobra e até o máximo informado.
+- Abre sem valor definido. Você digita o valor máximo ou toca em um dos valores da **Faixa de valores**, que fica sempre visível para alternar e comparar as possibilidades. Se você digitar um valor, a faixa nunca passa dele.
 - Calcula os jogos simples de cada aposta: C(n, 6), a R$ 6,00 por jogo.
 - No modo **Escolher**, uma tabela mostra as possibilidades que usam o valor inteiro com a quantidade de dezenas do seletor, e você toca em **Gerar apostas** na que preferir. Depois de gerar, dá para tocar em uma aposta e trocar, no volante, as dezenas dela, sem alterar a quantidade. No modo **Fixar**, todas as apostas têm a mesma quantidade de dezenas. Se sobrar saldo, ele mostra com quais apostas menores dá para completar o valor. No modo **Distribuir**, o saldo é completado com apostas de menos dezenas.
 - O seletor de dezenas acompanha o valor máximo: vai para a maior aposta que ele paga, até 12 dezenas, e você pode diminuir.
