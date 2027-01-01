@@ -1,24 +1,33 @@
 # <img src="assets/logo.svg" width="48" alt=""> GAMES - Gerador de Apostas Mega-Sena
 
-Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES calcula quantas apostas cabem no valor e sorteia os números.
+Informe quanto quer gastar e quantas dezenas quer marcar. O GAMES simula quantas apostas cabem no valor e sorteia os números.
 
 **Usar agora:** https://wattsbr.github.io/GAMES/
 
 > **Proibido para menores de 18 anos.** O GAMES é um projeto independente, sem vínculo com a CAIXA ou as Loterias CAIXA. Ele não registra apostas e não aumenta a chance de ganhar. Você decide quanto gasta e responde por isso. Leia os [Termos de uso](https://wattsbr.github.io/GAMES/termos.html).
 
+## Simulações, não sugestões
+
+O GAMES não faz sugestões de apostas. O que ele faz são simulações: a partir do valor máximo que você informa, calcula as combinações que cabem nele e sorteia as dezenas.
+
+- Nenhum valor simulado passa do máximo que você escolheu.
+- Os valores e as possibilidades que aparecem na tela são resultados de cálculo, não recomendação de quanto ou em que apostar.
+- As dezenas são sorteadas. O GAMES não indica números nem prevê resultados.
+
 ## O que faz
 
-- Sorteia de 6 a 20 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
+- Sorteia de 6 a 12 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
+- Mostra valores para simular, sempre sem sobra e até o máximo informado.
 - Calcula os jogos simples de cada aposta: C(n, 6), a R$ 6,00 por jogo.
-- No modo **Variável**, completa o saldo com apostas de menos dezenas. No modo **Fixo**, todas as apostas têm as mesmas dezenas.
-- Trava o seletor de dezenas na maior aposta que o valor máximo paga.
+- No modo **Escolher**, uma tabela mostra as possibilidades que usam o valor inteiro com a quantidade de dezenas do seletor, e você toca em **Gerar apostas** na que preferir. Depois de gerar, dá para tocar em uma aposta e trocar, no volante, as dezenas dela, sem alterar a quantidade. No modo **Fixar**, todas as apostas têm a mesma quantidade de dezenas. Se sobrar saldo, ele mostra com quais apostas menores dá para completar o valor. No modo **Distribuir**, o saldo é completado com apostas de menos dezenas.
+- O seletor de dezenas acompanha o valor máximo: vai para a maior aposta que ele paga, até 12 dezenas, e você pode diminuir.
 - Mostra as apostas em um volante. As menores, que completam o saldo, ficam em um volante das sobras.
 - Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
 - Copia as apostas ou baixa em TXT.
 - Funciona sem internet depois da primeira visita.
 - Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.
 
-O preço de R$ 6,00 é o usado em dezembro de 2026. Confira o valor atual nos canais oficiais antes de apostar.
+O preço de R$ 6,00 e as chances de Sena conferem com a [página da Mega-Sena nas Loterias CAIXA](https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx), consultada em 31 de dezembro de 2026. Confira o valor atual nos canais oficiais antes de apostar.
 
 ## Instalar
 
