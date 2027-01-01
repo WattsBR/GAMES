@@ -119,9 +119,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 /* O botão fica fora da faixa da linha. */
 #tabelaPossibilidades :is(th,td):last-child,#tabelaPossibilidades tbody tr.atual td:last-child{position:sticky;right:0;width:1px;padding-left:12px;padding-right:0;border-bottom:0;background:var(--papel)}
 #tabelaPossibilidades button{padding:6px 12px;font-size:.9rem;font-weight:700;border-color:var(--verde);color:var(--verde)}
+#tabelaPossibilidades .feita{display:inline-block;padding:6px 0;font-size:.9rem;font-weight:700;color:var(--suave)}
+#cancelar{display:block;width:100%;margin-top:16px}
 #tabelaPossibilidades button:hover{background:#e6f5ee}
 #possibilidades{container-type:inline-size}
-@container (max-width:600px){.longo{display:none}#tabelaPossibilidades th,#tabelaPossibilidades td{padding:7px 2px}#tabelaPossibilidades :is(th,td):last-child,#tabelaPossibilidades tbody tr.atual td:last-child{padding-left:8px}#tabelaPossibilidades button{width:68px;white-space:normal;line-height:1.15;padding:6px 2px;font-size:.875rem}}
+@container (max-width:600px){.longo{display:none}#tabelaPossibilidades th,#tabelaPossibilidades td{padding:7px 2px}#tabelaPossibilidades :is(th,td):last-child,#tabelaPossibilidades tbody tr.atual td:last-child{padding-left:8px}#tabelaPossibilidades .feita{width:68px;white-space:normal;text-align:center;line-height:1.15;font-size:.875rem}#tabelaPossibilidades button{width:68px;white-space:normal;line-height:1.15;padding:6px 2px;font-size:.875rem}}
 #resumoPossibilidade{margin-top:10px;font-size:.95rem;line-height:1.4}
 /* No Escolher, a tabela fica ao lado do volante e já traz o resumo. */
 @media(min-width:1201px){.direita:has(>#cabe[hidden]){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#cabe[hidden]~#possibilidades{grid-column:auto}}
@@ -241,6 +243,7 @@ footer button:hover{background:none}
     <div class="topo"><h2 id="titulo" tabindex="-1"></h2><div class="acoes"><button type="button" id="copiar">Copiar</button><button type="button" id="baixar">Baixar TXT</button></div></div>
     <p id="chance" class="suave"></p><ol id="lista"></ol>
     <button type="button" id="mais" hidden>Mostrar mais</button>
+    <button type="button" id="cancelar">Cancelar</button>
   </section>
   <details class="cartao largo"><summary>Tabela de preços e chances</summary>
     <div class="rolagem"><table id="tabela"><thead><tr><th>Dezenas</th><th>Jogos simples</th><th>Valor</th><th>Chance de Sena</th></tr></thead><tbody></tbody></table></div>
@@ -494,6 +497,10 @@ function travar() {
 
 const LIMITE_POSSIBILIDADES = 5000, LOTE_POSSIBILIDADES = 20;
 let possibilidades = [], chavePossibilidades = '', possibilidadesExibidas = 0;
+// Possibilidades já geradas com o valor e as dezenas atuais, e a que está na tela agora.
+const geradas = new Set();
+let naTela = '';
+function guardarGerada() { if (naTela) geradas.add(naTela); naTela = ''; }
 // No modo Escolher, mostra como usar o valor inteiro. No modo Fixar, como usar só o que sobra.
 function mostrarPossibilidades(valido) {
   const n = +$('dezenas').value, centavos = Math.round(+$('valor').value * 100), fixar = modoAtual() === 'fixo';
@@ -505,6 +512,8 @@ function mostrarPossibilidades(valido) {
   const chave = `${modoAtual()}/${valor}/${n}`;
   if (chave !== chavePossibilidades) {
     chavePossibilidades = chave;
+    geradas.clear();
+    naTela = '';
     possibilidades = combinarTamanhos(valor, LIMITE_POSSIBILIDADES, fixar ? 0 : n);
     // A que está em uso vem primeiro, para não ficar escondida no fim.
     if (!fixar && plano.custo === valor && plano.itens.some(i => i.dezenas === n)) {
@@ -529,11 +538,12 @@ function mostrarPossibilidades(valido) {
       : total === 1 ? `Há 1 possibilidade com aposta de ${n} dezenas que usa o valor inteiro.` : `Há ${num(total)} possibilidades com aposta de ${n} dezenas que usam o valor inteiro.`) +
       (total > 1 ? ' Cada linha mostra quantas apostas fazer de cada tamanho.' : '') + ' Toque em Gerar apostas na que preferir. Para ver outras, mova o seletor de dezenas.';
   }
+  if (geradas.size) $('sobrePossibilidades').textContent += ' As marcadas como Já geradas são liberadas quando você muda o valor ou as dezenas.';
   $('tabelaPossibilidades').tHead.innerHTML = `<tr>${tamanhos.map(n => `<th scope="col" aria-label="${n} dezenas">${n}</th>`).join('')}<th scope="col">Total<span class="longo"> de apostas</span></th><th><span class="oculto">Gerar</span></th></tr>`;
   $('tabelaPossibilidades').tBodies[0].innerHTML = linhas.map((p, i) => {
     const q = Object.fromEntries(p.partes), emUso = p.partes.join('|') === daLista;
     const nome = p.partes.map(([n, k]) => `${num(k)} de ${n} dezenas`).join(' e ');
-    return `<tr data-i="${i}"${emUso ? ' class="atual" aria-current="true"' : ''}>${tamanhos.map(n => `<td>${q[n] ? num(q[n]) : '–'}</td>`).join('')}<td>${num(p.apostas)}</td><td><button type="button" aria-label="Gerar apostas: ${nome}">Gerar apostas</button></td></tr>`;
+    return `<tr data-i="${i}"${emUso ? ' class="atual" aria-current="true"' : ''}>${tamanhos.map(n => `<td>${q[n] ? num(q[n]) : '–'}</td>`).join('')}<td>${num(p.apostas)}</td><td>${geradas.has(p.partes.join('|')) ? '<span class="feita">Já geradas</span>' : `<button type="button" aria-label="Gerar apostas: ${nome}">Gerar apostas</button>`}</td></tr>`;
   }).join('');
   $('resumoPossibilidade').hidden = fixar;
   $('resumoPossibilidade').textContent = `Em destaque: ${plano.itens.map(i => `${num(i.quantidade)} de ${i.dezenas} dezenas (${reais(i.custo)})`).join(' + ')}. Total: ${reais(plano.custo)} e ${plural(plano.jogos, 'jogo', 'jogos')}. Jogos são as combinações de 6 dezenas dentro de cada aposta.`;
@@ -584,6 +594,7 @@ function mostrarMais() {
 const texto = () => gerado.map(a => a.map(dois).join(' ')).join('\r\n');
 
 const mudou = e => {
+  guardarGerada();
   ajustado = '';
   complemento = null;
   if (e.target === $('dezenas') || e.target === $('valor')) { escolheu = false; $('trava').textContent = ''; }
@@ -625,10 +636,12 @@ $('maisPossibilidades').addEventListener('click', () => {
 // Cada linha da tabela escolhe a possibilidade e já gera as apostas dela.
 $('tabelaPossibilidades').tBodies[0].addEventListener('click', e => {
   if (!e.target.closest('button')) return;
-  const { partes } = possibilidades[e.target.closest('tr').dataset.i];
+  const { partes } = possibilidades[e.target.closest('tr').dataset.i], chave = partes.join('|');
+  if (naTela !== chave) guardarGerada(); // repetir a mesma linha sorteia de novo
   if (modoAtual() === 'fixo') complemento = partes;
   else { quantidades = Object.fromEntries(partes); escolheu = true; }
   gerar();
+  if (gerado.length) naTela = chave;
 });
 $('atalhos').addEventListener('click', e => {
   if (e.target.value) { const v = e.target.value;
@@ -654,6 +667,7 @@ function gerar() {
 }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
+  guardarGerada();
   complemento = null; // no Fixar, o botão do formulário gera só as apostas iguais
   gerar();
 });
@@ -667,6 +681,15 @@ for (const s of ['', 'Sobra']) {
   $('depois' + s).addEventListener('click', () => marcar(atual[s] + 1));
 }
 $('mais').addEventListener('click', mostrarMais);
+// Descarta as apostas da tela e volta para onde elas foram geradas: a tabela ou o botão do formulário.
+$('cancelar').addEventListener('click', () => {
+  const daTabela = !!naTela;
+  guardarGerada();
+  complemento = null;
+  atualizar();
+  if (daTabela) irParaPossibilidades();
+  else { $('gerar').focus({ preventScroll: true }); $('gerar').scrollIntoView({ block: 'center', behavior: suave() }); }
+});
 $('copiar').addEventListener('click', async () => {
   let msg = 'Copiado';
   try { await navigator.clipboard.writeText(texto()); } catch { msg = 'Não copiou, use Baixar TXT'; }

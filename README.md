@@ -23,7 +23,7 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 - O seletor de dezenas acompanha o valor máximo: vai para a maior aposta que ele paga, até 12 dezenas, e você pode diminuir.
 - Mostra as apostas em um volante. As menores, que completam o saldo, ficam em um volante das sobras.
 - Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
-- Copia as apostas ou baixa em TXT.
+- Copia as apostas ou baixa em TXT. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas.
 - Funciona sem internet depois da primeira visita.
 - Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.
 
