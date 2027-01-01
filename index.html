@@ -197,8 +197,8 @@ footer button:hover{background:none}
 <div role="status"><div id="novidade" hidden><span>Há uma nova versão do GAMES. Ao atualizar, as apostas da tela são apagadas.</span><button type="button" id="atualizarApp">Atualizar agora</button></div></div>
 <main>
 <form class="cartao fio" id="form" novalidate autocomplete="off">
-  <div><b class="rotulo">Valores para simular</b>
-    <div class="atalhos" id="atalhos" role="group" aria-label="Valores para simular, sem sobra" aria-describedby="criterio"></div>
+  <div><b class="rotulo">Faixa de valores</b>
+    <div class="atalhos" id="atalhos" role="group" aria-label="Faixa de valores, sem sobra" aria-describedby="criterio"></div>
     <p id="criterio" class="suave"></p>
     <p id="ajuda" class="suave"></p>
   </div>
@@ -453,7 +453,7 @@ function atualizar() {
   const unidade = modoAtual() === 'fixo' ? preco : PRECO, cabem = valido ? Math.floor(centavos / unidade) : 0;
   const simulaveis = (cabem ? [...[1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].filter(q => q < cabem), cabem] : []).slice(-5).map(q => q * unidade / 100);
   $('atalhos').innerHTML = simulaveis.map(v => `<button type="button" value="${v}">${num(v)}</button>`).join('');
-  $('criterio').textContent = !simulaveis.length ? 'Digite o valor máximo para ver os valores para simular.' : variavel || escolher ? 'Valores sem sobra. Ao tocar, o seletor vai para a maior aposta que o valor paga.' : `Valores exatos para apostas de ${n} dezenas.`;
+  $('criterio').textContent = !simulaveis.length ? 'Digite o valor máximo para ver a faixa de valores.' : variavel || escolher ? 'Valores sem sobra. Ao tocar, o seletor vai para a maior aposta que o valor paga.' : `Valores exatos para apostas de ${n} dezenas.`;
   $('qtd').textContent = dois(n);
   $('ajuda').textContent = escolher ? 'Você decide, na tabela de possibilidades, quantas apostas quer e quantas dezenas em cada uma. Depois de gerar, toque em uma aposta para trocar, no volante, as dezenas dela. A quantidade de dezenas não é alterada.' : variavel ? 'Distribui o valor: completa o saldo com apostas de menos dezenas.' : 'Nesta opção todas as apostas têm a mesma quantidade de dezenas. Se sobrar algum valor, serão mostradas as possibilidades de apostas para completar o valor máximo.';
   $('erro').textContent = erro;
