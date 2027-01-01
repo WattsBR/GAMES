@@ -8,12 +8,27 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/logo.ico" sizes="any">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+// Claro ou escuro: vale a escolha da pessoa; sem escolha, segue o aparelho.
+const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
+function aplicarTema() {
+  let tema;
+  try { tema = localStorage.getItem('tema'); } catch {}
+  const escuro = tema ? tema === 'escuro' : sistemaEscuro.matches;
+  document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+  document.querySelector('meta[name=theme-color]').content = escuro ? '#18232c' : '#ffffff';
+}
+aplicarTema();
+sistemaEscuro.addEventListener('change', aplicarTema);
+addEventListener('storage', aplicarTema);
+</script>
 <style>
 @font-face{font-family:Jost;src:url(assets/fontes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--azul:#0066b3;--verde:#209869;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6}
+:root{color-scheme:light;--azul:#0066b3;--verde:#209869;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--fundo:#f9fbfb;--papel:#fff}
+@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--verde:#4fc596;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--fundo:#0e161d;--papel:#18232c}}
 *{box-sizing:border-box}
-body{margin:0;background:#f9fbfb;color:var(--tinta);font:1.125rem/1.6 Jost,"Segoe UI",system-ui,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--linha);padding:16px 24px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:1.125rem/1.6 Jost,"Segoe UI",system-ui,sans-serif}
+header{background:var(--papel);border-bottom:1px solid var(--linha);padding:16px 24px}
 header a{display:flex;align-items:center;gap:14px;max-width:760px;margin:auto;color:var(--verde);font-size:2rem;font-weight:800;line-height:1;text-decoration:none}
 header img{width:60px;height:60px}
 main{max-width:808px;margin:auto;padding:32px 24px 24px}

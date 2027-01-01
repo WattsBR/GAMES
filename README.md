@@ -24,6 +24,7 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 - Mostra as apostas em um volante. As menores, que completam o saldo, ficam em um volante das sobras.
 - Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
 - Copia as apostas ou baixa em TXT. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas.
+- Tem modo claro e escuro: segue o aparelho, e o botão no topo troca na hora.
 - Funciona sem internet depois da primeira visita.
 - Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.
 

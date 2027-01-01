@@ -8,12 +8,27 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/logo.ico" sizes="any">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+// Claro ou escuro: vale a escolha da pessoa; sem escolha, segue o aparelho.
+const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
+function aplicarTema() {
+  let tema;
+  try { tema = localStorage.getItem('tema'); } catch {}
+  const escuro = tema ? tema === 'escuro' : sistemaEscuro.matches;
+  document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+  document.querySelector('meta[name=theme-color]').content = escuro ? '#18232c' : '#ffffff';
+}
+aplicarTema();
+sistemaEscuro.addEventListener('change', aplicarTema);
+addEventListener('storage', aplicarTema);
+</script>
 <style>
 @font-face{font-family:Jost;src:url(assets/fontes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--azul:#0066b3;--verde:#209869;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6}
+:root{color-scheme:light;--azul:#0066b3;--verde:#209869;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--fundo:#f9fbfb;--papel:#fff}
+@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--verde:#4fc596;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--fundo:#0e161d;--papel:#18232c}}
 *{box-sizing:border-box}
-body{margin:0;background:#f9fbfb;color:var(--tinta);font:1.125rem/1.6 Jost,"Segoe UI",system-ui,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--linha);padding:16px 24px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:1.125rem/1.6 Jost,"Segoe UI",system-ui,sans-serif}
+header{background:var(--papel);border-bottom:1px solid var(--linha);padding:16px 24px}
 header a{display:flex;align-items:center;gap:14px;max-width:760px;margin:auto;color:var(--verde);font-size:2rem;font-weight:800;line-height:1;text-decoration:none}
 header img{width:60px;height:60px}
 main{max-width:808px;margin:auto;padding:32px 24px 24px}
@@ -35,7 +50,7 @@ footer{max-width:808px;margin:auto;padding:16px 24px 40px;border-top:1px solid v
 <h2>1. Quem é o responsável</h2>
 <p>O GAMES é mantido por WattsBR, pelo repositório público <a href="https://github.com/WattsBR/GAMES">github.com/WattsBR/GAMES</a>. Esta política segue a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).</p>
 <h2>2. O que acontece no seu aparelho</h2>
-<p>O cálculo e o sorteio são feitos no próprio aparelho. Ao fechar ou recarregar a página, os valores e as apostas são apagados. Só continuam existindo se você:</p><ul><li>usar <b>Copiar</b>, que põe as apostas na área de transferência;</li><li>usar <b>Baixar TXT</b>, que salva um arquivo no seu aparelho.</li></ul><p>Para funcionar sem internet, o navegador guarda uma cópia dos arquivos do programa, como página, ícones e fonte. Essa cópia não contém dados pessoais. A versão para Windows grava os arquivos do programa, os atalhos e os registros de instalação, e tudo é removido ao desinstalar.</p><p>Com internet, o programa consulta o site do GAMES ao abrir, ao voltar para a tela, a cada hora e quando você usa <b>Procurar atualização</b>, para saber se há uma versão nova. A versão para Windows também faz essa consulta e, se houver uma versão nova, abre o site atualizado. Nenhum valor ou aposta é enviado nessa consulta, mas o GitHub recebe o endereço IP, como em qualquer visita ao site.</p>
+<p>O cálculo e o sorteio são feitos no próprio aparelho. Ao fechar ou recarregar a página, os valores e as apostas são apagados. Só continuam existindo se você:</p><ul><li>usar <b>Copiar</b>, que põe as apostas na área de transferência;</li><li>usar <b>Baixar TXT</b>, que salva um arquivo no seu aparelho.</li></ul><p>Se você trocar entre modo claro e escuro, o navegador guarda essa escolha no seu aparelho. Ela não identifica você e não é enviada a ninguém.</p><p>Para funcionar sem internet, o navegador guarda uma cópia dos arquivos do programa, como página, ícones e fonte. Essa cópia não contém dados pessoais. A versão para Windows grava os arquivos do programa, os atalhos e os registros de instalação, e tudo é removido ao desinstalar.</p><p>Com internet, o programa consulta o site do GAMES ao abrir, ao voltar para a tela, a cada hora e quando você usa <b>Procurar atualização</b>, para saber se há uma versão nova. A versão para Windows também faz essa consulta e, se houver uma versão nova, abre o site atualizado. Nenhum valor ou aposta é enviado nessa consulta, mas o GitHub recebe o endereço IP, como em qualquer visita ao site.</p>
 <h2>3. O que o GitHub registra</h2>
 <p>O site e os downloads são hospedados pelo GitHub. Segundo o próprio GitHub, o endereço IP de quem visita uma página do GitHub Pages é registrado e guardado por segurança. O GitHub decide como trata esses registros, e isso pode envolver transferência para outros países. Os autores do GAMES não recebem os endereços IP dos visitantes.</p><p>Veja a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">declaração de privacidade do GitHub</a>.</p>
 <h2>4. Se você entrar em contato</h2>
