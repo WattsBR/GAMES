@@ -57,6 +57,7 @@ h1,h2,p,ol,fieldset{margin:0;padding:0}
 #controles #aviso,#controles #erro{margin-top:4px}
 #erro,#aviso{grid-column:1/-1}
 .rotulo{font-weight:600}
+#rotuloModos{text-align:center}
 .marca{max-width:1312px;margin:auto;display:flex;align-items:center;gap:10px}
 /* O logo vai do alto das letras de GAMES até a base do subtítulo. Altura e largura iguais: círculo perfeito. */
 .marca{--nome:2.5rem;--sub:1.5rem;--vao:6px}
@@ -403,7 +404,7 @@ function gerarApostas(plano) {
 }
 </script>
 <script>
-const VERSAO = '1.1.3'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.1.4'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
