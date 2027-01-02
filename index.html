@@ -40,9 +40,9 @@ addEventListener('storage', aplicarTema);
 </script>
 <style>
 @font-face{font-family:Jost;src:url(assets/fontes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--azul:#0066b3;--claro:#e1eefa;--verde:#209869;--laranja:#ff7200;--fundo:#f9fbfb;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c;--cheio:#209869;--verde-claro:#e6f5ee;--aviso:#fff4e0;--trilho:#e4ecf3;--ativo:#fff}
+:root{color-scheme:light;--azul:#0066b3;--claro:#e1eefa;--verde:#209869;--verde-texto:#197b54;--laranja:#ff7200;--fundo:#f9fbfb;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c;--cheio:#197b54;--verde-claro:#e6f5ee;--aviso:#fff4e0;--trilho:#e4ecf3;--ativo:#fff}
 /* Só na tela: no papel, a impressão continua clara. */
-@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--claro:#1f3b52;--verde:#4fc596;--laranja:#ff8c33;--fundo:#0e161d;--papel:#18232c;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--erro:#ffa294;--verde-claro:#1b3b30;--aviso:#40321a;--trilho:#0e161d;--ativo:#33485a;--cheio:#1b7f57}}
+@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--claro:#1f3b52;--verde:#4fc596;--verde-texto:#4fc596;--laranja:#ff8c33;--fundo:#0e161d;--papel:#18232c;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--erro:#ffa294;--verde-claro:#1b3b30;--aviso:#40321a;--trilho:#0e161d;--ativo:#33485a;--cheio:#1b7f57}}
 *{box-sizing:border-box}
 html{font-size:112.5%}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:1rem/1.5 Jost,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -113,7 +113,7 @@ output{font-size:min(1.7rem,8cqi);line-height:1;font-weight:700;color:var(--azul
 input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul);cursor:pointer}
 .legenda-dezenas{font-size:.95rem}
 /* Cada linha reparte a própria largura: um valor longo não aperta os textos das outras. */
-.legenda-dezenas{margin:8px 0 0}
+.legenda-dezenas{margin:8px 0 0}.legenda-dezenas:empty{display:none}
 .legenda-dezenas div{display:flex;justify-content:space-between;align-items:center;gap:10px;height:var(--altura);border-bottom:1px solid var(--linha);line-height:1.25}
 .legenda-dezenas dd{margin:0;font-weight:600;white-space:nowrap}
 .dinheiro{display:flex;align-items:center;border:1.5px solid #7b91a3;border-radius:10px;padding-left:14px}
@@ -131,11 +131,12 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 .atalhos::-webkit-scrollbar{display:none}
 .atalhos button:focus-visible{outline-offset:-3px}
 .atalhos button[aria-pressed=true]{background:var(--claro);border-color:var(--azul)!important}
+.atalhos{padding-block:7px;margin-block:-7px}.trilha>button{position:relative}:is(.trilha button,.abrirRoleta)::after{content:"";position:absolute;inset:-7px 0} /* toque maior que o desenho */
 .atalhos button{position:relative;flex:none;min-width:42px;padding:3px 6px;font-size:.8rem;line-height:1.3;border-radius:8px;border-color:var(--linha);color:var(--tinta)}
 #valor::placeholder{color:var(--suave);opacity:1;font-weight:400}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--trilho);border-radius:10px;padding:4px}
 .modos label{position:relative;text-align:center;padding:5px 2px;border-radius:7px;cursor:pointer;color:var(--suave)}
-.modos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.modos input{position:absolute;opacity:0;inset:-8px 0;width:100%;height:calc(100% + 16px);margin:0;cursor:pointer}
 .modos label:has(:checked){background:var(--ativo);color:var(--tinta);box-shadow:0 1px 3px #0a1f3333}
 .modos label:has(:focus-visible){outline:3px solid var(--laranja)}
 @media screen{[data-tema=escuro] .modos{gap:3px}[data-tema=escuro] .modos label{box-shadow:inset 0 0 0 1.5px var(--linha)}} /* o mesmo fio da faixa de valores, sem ocupar espaço */
@@ -153,7 +154,7 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 button{font:inherit;font-weight:500;padding:9px 15px;border-radius:10px;border:1.5px solid var(--azul);background:var(--papel);color:var(--azul);cursor:pointer;transition:background .15s}
 button:hover{background:var(--claro)}
 button:disabled{opacity:.4;cursor:not-allowed}
-.principal{background:var(--papel);border-width:1px;border-color:var(--verde);color:var(--verde);font-size:1.15rem;font-weight:600;height:46px;padding:0 14px;width:100%} /* a mesma altura de Seus números fechado */
+.principal{background:var(--papel);border-width:1px;border-color:var(--verde);color:var(--verde-texto);font-size:1.15rem;font-weight:600;height:46px;padding:0 14px;width:100%} /* a mesma altura de Seus números fechado */
 .principal:hover{background:var(--verde-claro)}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 #titulo:focus{outline:0}
@@ -191,7 +192,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #tabelaPossibilidades tbody tr.atual td:nth-last-child(2){border-radius:0 8px 8px 0}
 /* O botão fica fora da faixa da linha. */
 #tabelaPossibilidades :is(th,td):last-child,#tabelaPossibilidades tbody tr.atual td:last-child{position:sticky;right:0;width:1px;padding-left:12px;padding-right:0;border-bottom:0;background:var(--papel)}
-#tabelaPossibilidades button{position:relative;display:block;padding:1px 12px;line-height:1.25;white-space:nowrap;font-size:.8rem;font-weight:500;border-color:var(--verde);color:var(--verde)}
+#tabelaPossibilidades button{position:relative;display:block;padding:1px 12px;line-height:1.25;white-space:nowrap;font-size:.8rem;font-weight:500;border-color:var(--verde);color:var(--verde-texto)}
 /* A área de toque ocupa a altura toda da linha. */
 #tabelaPossibilidades button::after{content:"";position:absolute;inset:-3px 0}
 #tabelaPossibilidades .feita{font-size:.8rem;font-weight:500;color:var(--suave)}
@@ -207,7 +208,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .volante span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:50%;font-size:clamp(.8rem,1.4vw,1rem);font-weight:500;color:var(--suave)}
 .volante .marcada{background:var(--cheio);border-color:var(--cheio);color:#fff;animation:marca .28s ease-out backwards}
 .volante button{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:0;border:1.5px solid var(--linha);border-radius:50%;font-size:clamp(.8rem,1.4vw,1rem);color:var(--suave)}
-.volante button::after{content:"";position:absolute;inset:-4px}
+.volante button::after{content:"";position:absolute;inset:-4px}#fixas{row-gap:10px}#fixas button::after{inset:-5px -4px}
 .volante button:hover{border-color:var(--azul)}
 .volante .marcada.parada{animation:none}
 .volante .marcada.saindo{background:var(--papel);color:var(--tinta);border:2.5px dashed var(--laranja)}
@@ -285,7 +286,7 @@ footer button:hover{background:none}
 #minhas .bolas i,.salva .dezenas i.acertou{background:var(--cheio);color:#fff}
 .salva .dezenas i{background:none;border:1.5px solid var(--linha);color:var(--tinta)}
 .salva .dezenas i.acertou{border-color:var(--cheio)}
-.salva .premio{font-weight:600;color:var(--verde)}
+.salva .premio{font-weight:600;color:var(--verde-texto)}
 .salva summary{font-size:1rem;color:var(--azul)}
 .salva ol{margin-top:8px}.salva li{padding:9px 0;border-top:1px solid var(--linha)}.salva li b{display:block;margin-bottom:5px;font-weight:500}
 .salva .acoes{margin-top:14px}
@@ -301,7 +302,7 @@ footer button:hover{background:none}
 :is(#blocoFixas,#blocoPrecos) summary{padding:10px 0;line-height:24px}
 #blocoFixas:has(details[open],#resumoFixas:not(:empty),#avisoFixas:not(:empty)){padding-bottom:16px}
 #blocoFixas :is(#ajudaFixas,details:not([open])+#resumoFixas){margin-top:0}
-.abrirRoleta{display:block;margin-top:10px;padding:5px 12px;font-size:.85rem;line-height:1.4;border-width:1px;border-color:var(--verde);color:var(--verde)}
+.abrirRoleta{position:relative;display:block;margin-top:10px;padding:5px 12px;font-size:.85rem;line-height:1.4;border-width:1px;border-color:var(--verde);color:var(--verde-texto)}
 .abrirRoleta:hover{background:var(--verde-claro)}
 #roleta{width:min(440px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);margin:auto;padding:16px;overflow:hidden auto;overscroll-behavior:contain;border:1px solid var(--verde);border-radius:16px;background:var(--papel);color:var(--tinta)}
 #roleta::backdrop{background:#0a1f3366}
@@ -333,6 +334,7 @@ footer button:hover{background:none}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1200px){.direita{grid-template-columns:minmax(0,1fr)}}
 /* No celular ficam fixos o logo, o nome, o valor e os modos; o botão de instalar rola com a página. */
+@media(max-width:820px){.cartao.vazio,.coluna:not(:has(>.cartao:not(.vazio,[hidden]))){display:none}} /* no celular, o volante só aparece com apostas */
 @media(max-width:820px){.fixo,.faixa,.marca{display:contents}.placa{position:sticky;top:0;z-index:6;box-sizing:border-box;background:var(--papel);padding:10px 14px 16px}#controles{position:sticky;top:calc(var(--placa,82px) - 1px);z-index:5;padding:4px 14px 10px}#controles>div{grid-template-columns:minmax(0,38fr) minmax(0,62fr);justify-content:stretch;gap:3px 10px}.dinheiro{padding-left:8px}.dinheiro input,#formatado{font-size:1.1rem;padding:4px 4px 4px 6px}.modos{padding:3px}.modos label{font-size:.9rem;padding:5px 0}#plano{font-size:.95rem}#plano th,#plano td{padding:0 4px}#instalar{display:none}.instalacao:not(:has(#instalarApp:not([hidden]))){display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.marca{--nome:1.6rem;--sub:min(.9rem,calc((100vw - 110px)/15.3));--vao:4px}.placa{width:100%;gap:12px}h1{flex:1;min-width:0}.instalacao{margin:12px 14px 0}h1 span{white-space:nowrap}.cartao:not(#blocoFixas,#blocoPrecos){padding:18px}:is(#blocoFixas,#blocoPrecos){padding-left:18px;padding-right:18px}}
 @media(max-width:480px){#formatado.longo{font-size:.95rem}}
 @media(max-width:399px){.modos label{font-size:.78rem;line-height:1.7}.dinheiro input,#formatado{font-size:1rem}#formatado.longo{font-size:.78rem}}
@@ -633,7 +635,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.1'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.2'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -664,6 +666,7 @@ const atual = { '': -1, Sobra: -1 };
 function pintar(sufixo, i, inicio, fim, animar = true) {
   atual[sufixo] = i;
   const ap = gerado[i] || [], total = fim - inicio, sobra = sufixo === 'Sobra';
+  $('volante' + sufixo).parentElement.classList.toggle('vazio', !ap.length);
   const editavel = !sobra && ap.length > 0 && modoAtual() === 'escolher';
   $('volante' + sufixo).innerHTML = Array.from({ length: 60 }, (_, k) => {
     const p = ap.indexOf(k + 1);
@@ -754,8 +757,9 @@ function atualizar() {
   const limite = limiteDezenas(centavos);
   $('pontas').innerHTML = [
     ...(variavel ? [] : [['Preço de cada aposta', reais(preco)]]),
-    ...(valido ? [
-      [`Nº de apostas com ${n}\u00a0dezenas`, num(Math.floor(centavos / preco))],
+    // O que já está na tabela de cada modo não se repete aqui.
+    ...(valido && !variavel ? [
+      ...(escolher ? [[`Nº de apostas com ${n}\u00a0dezenas`, num(Math.floor(centavos / preco))]] : []),
       ['Nº máximo de dezenas numa aposta', limite],
       ['Nº máximo de jogos', num(Math.floor(centavos / PRECO))],
     ] : []),
@@ -1065,7 +1069,7 @@ const abrirRoleta = (() => {
   function desenhar() {
     if (!largura || !naRoda.length) return;
     const cor = getComputedStyle(document.documentElement), c = nome => cor.getPropertyValue(nome).trim();
-    const azul = c('--azul'), verde = c('--verde'), claro = c('--claro'), verdeClaro = c('--verde-claro'), papel = c('--papel');
+    const verde = c('--verde'), laranja = c('--laranja'), papel = c('--papel');
     const p = passo(), vista = Math.asin(Math.min(1, (largura / 2 + 60) / RAIO)) + p;
     lapis.clearRect(0, 0, largura, altura);
     lapis.save();
@@ -1080,10 +1084,10 @@ const abrirRoleta = (() => {
       lapis.moveTo(0, 0);
       lapis.arc(0, 0, RAIO, -Math.PI / 2 - p / 2, -Math.PI / 2 + p / 2);
       lapis.closePath();
-      lapis.fillStyle = d % 2 ? claro : verdeClaro;
+      lapis.fillStyle = d % 2 ? '#0066b3' : '#1c855c'; // iguais nos modos claro e escuro: o número branco se lê nos dois
       lapis.fill();
-      lapis.fillStyle = d % 2 ? azul : verde;
-      lapis.font = '500 26px Jost, sans-serif';
+      lapis.fillStyle = '#fff';
+      lapis.font = '600 26px Jost, sans-serif';
       lapis.textAlign = 'center';
       lapis.textBaseline = 'middle';
       lapis.fillText(dois(d), 0, -RAIO + 46);
@@ -1102,7 +1106,10 @@ const abrirRoleta = (() => {
     lapis.strokeStyle = verde;
     lapis.beginPath(); lapis.arc(0, 0, RAIO, 0, VOLTA); lapis.stroke();
     lapis.fillStyle = papel;
-    lapis.beginPath(); lapis.arc(0, 0, MIOLO, 0, VOLTA); lapis.fill(); lapis.stroke();
+    lapis.beginPath(); lapis.arc(0, 0, MIOLO, 0, VOLTA); lapis.fill();
+    lapis.strokeStyle = laranja;
+    lapis.lineWidth = 3;
+    lapis.stroke();
     lapis.restore();
   }
   function medir() {
@@ -1253,7 +1260,7 @@ const abrirRoleta = (() => {
     $('girar').focus();
     zerar();
     medir();
-    document.fonts?.load('500 26px Jost').then(desenhar);
+    document.fonts?.load('600 26px Jost').then(desenhar);
   };
 })();
 $('roletaAposta').addEventListener('click', () => abrirRoleta(''));
