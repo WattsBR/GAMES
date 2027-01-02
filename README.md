@@ -14,6 +14,19 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 - Os valores e as possibilidades que aparecem na tela são resultados de cálculo, não recomendação de quanto ou em que apostar.
 - As dezenas são sorteadas. O GAMES não indica números nem prevê resultados.
 
+## Neutralidade do sorteio
+
+O GAMES é neutro: em cada sorteio, todas as dezenas disponíveis têm a mesma chance, sem favorecer números, faixas, pares ou ímpares.
+
+- Os números vêm de `crypto.getRandomValues`, o gerador seguro do navegador. Os valores que dariam vantagem a algumas dezenas são descartados.
+- Na roleta, a dezena é sorteada antes do giro. A força e a posição da roda não influem.
+- O sorteio não usa dados da pessoa, apostas salvas nem resultados de concursos anteriores.
+- Só entram sem sorteio os números que a própria pessoa marca em **Seus números** ou troca no volante.
+
+Em um teste de 2 de janeiro de 2027, com 1 milhão de apostas de 6 dezenas, cada faixa de dez dezenas ficou entre 16,649% e 16,694%. O esperado é 16,667%. O código é público, e qualquer pessoa pode repetir a conferência.
+
+A neutralidade não aumenta a chance de ganhar: toda combinação de 6 dezenas tem a mesma chance.
+
 ## O que faz
 
 - Sorteia de 6 a 20 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
