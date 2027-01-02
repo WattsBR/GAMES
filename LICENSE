@@ -1,21 +1,30 @@
-MIT License
+GAMES - Gerador de Apostas Mega-Sena
+Copyright (c) 2026-2027 WattsBR. Todos os direitos reservados.
 
-Copyright (c) 2026-2027 WattsBR
+Esta licença vale a partir da versão 1.2.8.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. O que é permitido
+   Qualquer pessoa maior de 18 anos pode usar e instalar o GAMES de graça, a
+   partir do site, do instalador ou das lojas em que WattsBR o publicar. O
+   código pode ser lido e executado para estudo pessoal e para conferir o
+   funcionamento do programa, inclusive a neutralidade do sorteio.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. O que depende de autorização por escrito de WattsBR
+   Copiar, modificar, redistribuir, vender, hospedar ou publicar o GAMES, no
+   todo ou em parte, com este ou outro nome, inclusive em lojas de aplicativos.
+   Também não é permitido usar o nome GAMES e o seu logotipo para identificar
+   outro programa.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. O que esta licença não muda
+   - As versões até a 1.2.7 foram publicadas sob a licença MIT e continuam
+     sob ela.
+   - Os direitos que a lei garante, e os que os termos do GitHub dão aos seus
+     usuários sobre repositórios públicos, continuam valendo.
+   - A fonte Jost pertence aos seus autores e segue a SIL Open Font License 1.1.
+   - Mega-Sena e CAIXA são marcas de seus titulares. O GAMES é um projeto
+     independente, sem vínculo com a CAIXA.
+
+4. Garantia e responsabilidade
+   O GAMES é fornecido gratuitamente, no estado em que se encontra, sem garantia
+   de qualquer tipo, na máxima extensão permitida pela lei. WattsBR não responde
+   por danos ou perdas ligados ao uso do programa.

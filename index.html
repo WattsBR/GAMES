@@ -40,9 +40,9 @@ addEventListener('storage', aplicarTema);
 </script>
 <style>
 @font-face{font-family:Jost;src:url(assets/fontes/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--azul:#0066b3;--claro:#e1eefa;--verde:#209869;--verde-texto:#197b54;--laranja:#ff7200;--fundo:#f9fbfb;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c;--cheio:#197b54;--verde-claro:#e6f5ee;--aviso:#fff4e0;--trilho:#e4ecf3;--ativo:#fff}
+:root{color-scheme:light;--azul:#0066b3;--claro:#e1eefa;--verde:#209869;--verde-texto:#197b54;--laranja:#ff7200;--fundo:#f9fbfb;--papel:#fff;--tinta:#12222f;--suave:#4a5f70;--linha:#d2dde6;--erro:#a32a1c;--cheio:#197b54;--verde-claro:#e6f5ee;--aviso:#fff4e0;--ativo:#fff}
 /* Só na tela: no papel, a impressão continua clara. */
-@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--claro:#1f3b52;--verde:#4fc596;--verde-texto:#4fc596;--laranja:#ff8c33;--fundo:#0e161d;--papel:#18232c;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--erro:#ffa294;--verde-claro:#1b3b30;--aviso:#40321a;--trilho:#0e161d;--ativo:#33485a;--cheio:#1b7f57}}
+@media screen{:root[data-tema=escuro]{color-scheme:dark;--azul:#74b9f5;--claro:#1f3b52;--verde:#4fc596;--verde-texto:#4fc596;--laranja:#ff8c33;--fundo:#0e161d;--papel:#18232c;--tinta:#e9f0f5;--suave:#adbdc9;--linha:#364754;--erro:#ffa294;--verde-claro:#1b3b30;--aviso:#40321a;--ativo:#33485a;--cheio:#1b7f57}}
 *{box-sizing:border-box}
 html{font-size:112.5%}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:1rem/1.5 Jost,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -136,12 +136,11 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 .atalhos{padding-block:7px;margin-block:-7px}.trilha>button{position:relative}:is(.trilha button,.abrirRoleta)::after{content:"";position:absolute;inset:-7px 0} /* toque maior que o desenho */
 .atalhos button{position:relative;flex:none;min-width:42px;padding:3px 6px;font-size:.8rem;line-height:1.3;border-radius:8px;border-color:var(--linha);color:var(--tinta)}
 #valor::placeholder{color:var(--suave);opacity:1;font-weight:400}
-.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--trilho);border-radius:10px;padding:4px}
+.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--papel);box-shadow:inset 0 0 0 1px var(--linha);border-radius:10px;padding:4px} /* fundo e contorno iguais aos dos valores */
 .modos label{position:relative;text-align:center;padding:5px 2px;border-radius:7px;cursor:pointer;color:var(--suave)}
 .modos input{position:absolute;opacity:0;inset:-8px 0;width:100%;height:calc(100% + 16px);margin:0;cursor:pointer}
 .modos label:has(:checked){background:var(--claro);color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)} /* o mesmo azul do quadro do modo */
 .modos label:has(:focus-visible){outline:3px solid var(--laranja)}
-@media screen{[data-tema=escuro] .modos{gap:3px}[data-tema=escuro] .modos label:not(:has(:checked)){box-shadow:inset 0 0 0 1.5px var(--linha)}} /* o mesmo fio da faixa de valores, sem ocupar espaço */
 @media screen and (max-width:480px){[data-tema=escuro] .modos{grid-template-columns:repeat(3,auto)}} /* folga igual entre o texto e o fio */
 #blocoModo,#escolhaDezenas{container-type:inline-size}
 #tituloModo{font-size:min(1.15rem,5.6cqi);white-space:nowrap}
@@ -588,7 +587,7 @@ footer p,#direitos{margin:0}footer nav,#direitos{grid-column:1/-1}
 <p><b>Jogue com responsabilidade.</b> Nenhum gerador aumenta a chance de ganhar. Aposte só o que pode perder. Se o jogo estiver causando sofrimento, ligue para o CVV: 188.</p>
 <p>Projeto independente, sem vínculo com a Caixa ou as Loterias Caixa. O GAMES sorteia números, mas não registra apostas. Confira preços e regras nos canais oficiais. Proibido para menores de 18 anos.</p>
 <nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><span><span id="versao"></span> · <button type="button" id="procurar">Procurar atualização</button> <span id="procura" role="status"></span></span></nav>
-<p id="direitos">© 2026–2027 WattsBR. Mega-Sena e CAIXA são marcas de seus titulares.</p>
+<p id="direitos">© 2026–2027 WattsBR. Todos os direitos reservados. Mega-Sena e CAIXA são marcas de seus titulares.</p>
 </footer>
 <script id="logica">
 const PRECO = 600; // centavos por jogo simples
@@ -741,7 +740,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.7'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.8'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');

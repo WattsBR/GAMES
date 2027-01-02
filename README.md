@@ -87,4 +87,6 @@ O arquivo sai na pasta `dist`. Antes de cada publicação, aumente `VERSAO` no `
 
 ## Licença
 
-© 2026–2027 WattsBR. Código sob a [licença MIT](LICENSE). Fonte [Jost](https://github.com/indestructible-type/Jost) sob a [SIL OFL 1.1](assets/fontes/OFL.txt). Mega-Sena e CAIXA são marcas de seus titulares e não são cobertas por essas licenças.
+© 2026–2027 WattsBR. Todos os direitos reservados. Usar o GAMES é gratuito, e o código pode ser lido para estudo e conferência. Copiar, modificar, redistribuir ou publicar o programa depende de autorização, conforme a [licença](LICENSE). As versões até a 1.2.7 continuam sob a licença MIT.
+
+Fonte [Jost](https://github.com/indestructible-type/Jost) sob a [SIL OFL 1.1](assets/fontes/OFL.txt). Mega-Sena e CAIXA são marcas de seus titulares e não são cobertas por essas licenças.
