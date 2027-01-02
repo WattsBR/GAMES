@@ -26,7 +26,7 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 - **Sortear na roleta**, no volante, sorteia de novo a aposta que está nele, uma dezena por giro: arraste a roleta ou toque em **Girar**. **Completar** sorteia de uma vez as que faltam, e a aposta só muda quando você toca em **Usar esta aposta**. As dezenas da roleta têm todas a mesma chance, e a força do giro não muda o resultado. O som pode ser desligado no alto da janela.
 - Mostra as chances aproximadas de Sena, Quina e Quadra do conjunto. Na Sena, não conta jogos repetidos.
 - Se você mudar o valor, o modo ou as dezenas depois de gerar, **Recuperar** traz de volta as que saíram da tela.
-- **Salvar** guarda as apostas no aparelho. Em **Minhas apostas**, **Conferir** busca o resultado do concurso no site da CAIXA e mostra os acertos, os prêmios e o valor pelo rateio divulgado.
+- **Salvar** guarda as apostas no aparelho. **Minhas apostas** mostra o último resultado da Mega-Sena e o da Mega da Virada, e **Conferir** busca o resultado do concurso no site da CAIXA e mostra os acertos, os prêmios e o valor pelo rateio divulgado.
 - **Compartilhar** envia as apostas por outro aplicativo, como o WhatsApp.
 - **Dividir entre** mostra quanto cada pessoa paga, com a soma sempre igual ao valor das apostas. É só uma conta: não é o bolão oficial da CAIXA.
 - **Imprimir** põe no papel, ou em PDF, só a lista das apostas.
@@ -52,7 +52,7 @@ O instalador não tem assinatura digital, então o Windows pode mostrar um alert
 
 ## Privacidade
 
-O GAMES não pede cadastro, não usa cookies e não envia a ninguém o que você digita. As apostas salvas ficam só no aparelho. Ao salvar ou conferir, o programa consulta o site da CAIXA, que recebe o endereço IP e, na conferência, o número do concurso, mas não as apostas. Com internet, o programa consulta o site para saber se há versão nova. O site é hospedado no GitHub, que registra o endereço IP dos visitantes por segurança. Veja a [Política de privacidade](https://wattsbr.github.io/GAMES/privacidade.html), escrita de acordo com a LGPD.
+O GAMES não pede cadastro, não usa cookies e não envia a ninguém o que você digita. As apostas salvas ficam só no aparelho. Ao salvar, conferir ou abrir **Minhas apostas**, o programa consulta o site da CAIXA, que recebe o endereço IP e, na conferência, o número do concurso, mas não as apostas. Com internet, o programa consulta o site para saber se há versão nova. O site é hospedado no GitHub, que registra o endereço IP dos visitantes por segurança. Veja a [Política de privacidade](https://wattsbr.github.io/GAMES/privacidade.html), escrita de acordo com a LGPD.
 
 ## Jogo responsável
 

@@ -275,13 +275,14 @@ footer button:hover{background:none}
 .botao{display:inline-block;padding:9px 15px;border:1.5px solid var(--azul);border-radius:10px;background:var(--papel);color:var(--azul);font-weight:500;text-decoration:none}
 .botao:hover{background:var(--claro)}
 #tituloMinhas{font-size:1.5rem}#tituloMinhas:focus,#avisoFixas:focus{outline:0}
-.salva h3{margin:0;font-size:1.15rem;line-height:1.3;color:var(--azul)}
+#ultimo{padding-top:12px;padding-bottom:12px}#ultimo p{font-size:.834rem;line-height:1.5}#virada{margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}#ultimo button{margin-top:8px;padding:5px 12px;font-size:.85rem;line-height:1.4;border-width:1px}
+:is(.salva h3,#ultimo h2,#ultimo h3){margin:0;font-size:1.15rem;line-height:1.3;color:var(--azul)}
 .salva form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:12px 0}
 .salva form label{font-size:.95rem}
 .salva form input{display:block;width:120px;margin-top:2px;padding:7px 10px;border:1.5px solid #7b91a3;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:500}
-.salva .bolas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
-.salva .bolas i,.salva .dezenas i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:.95rem;font-weight:600}
-.salva .bolas i,.salva .dezenas i.acertou{background:var(--cheio);color:#fff}
+#minhas .bolas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#minhas .bolas i,.salva .dezenas i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:.95rem;font-weight:600}
+#minhas .bolas i,.salva .dezenas i.acertou{background:var(--cheio);color:#fff}
 .salva .dezenas i{background:none;border:1.5px solid var(--linha);color:var(--tinta)}
 .salva .dezenas i.acertou{border-color:var(--cheio)}
 .salva .premio{font-weight:600;color:var(--verde)}
@@ -364,7 +365,7 @@ footer button:hover{background:none}
 main{margin-top:12px;gap:12px}
 .direita,.coluna,form,#minhas,#listaMinhas{gap:12px}
 #blocoGerar{margin-top:4px}
-h2,summary,.salva h3{font-size:1rem}
+h2,summary,:is(.salva,#ultimo) h3,#ultimo h2{font-size:1rem}
 #cabe h2,#possibilidades h2{font-size:min(1rem,5.9cqi)}
 #tituloModo{font-size:min(1rem,5.6cqi)}
 .principal{font-size:1rem}
@@ -459,8 +460,9 @@ h2,summary,.salva h3{font-size:1rem}
 </div>
 </main>
 <main id="minhas" hidden>
+  <section class="cartao fio" id="ultimo" aria-labelledby="tituloUltimo"><h2 id="tituloUltimo">Último resultado</h2><div id="dadosUltimo" role="status"></div><div id="virada" hidden></div></section>
   <div class="topo"><h2 id="tituloMinhas" tabindex="-1">Minhas apostas</h2><a href="#gerador" class="botao">Voltar ao gerador</a></div>
-  <p class="suave">As apostas salvas ficam só neste aparelho. Conferir busca o resultado no site da CAIXA. O GAMES não registra apostas: só vale a que você registrou em um canal oficial.</p>
+  <p class="suave">As apostas salvas ficam só neste aparelho. Os resultados vêm do site da CAIXA. O GAMES não registra apostas: só vale a que você registrou em um canal oficial.</p>
   <p id="avisoMinhas" role="status"></p>
   <div id="listaMinhas"></div>
 </main>
@@ -631,7 +633,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.0'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.1'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -895,7 +897,7 @@ function mostrarPossibilidades(valido) {
   }
   const total = possibilidades.length, linhas = possibilidades.slice(0, possibilidadesExibidas), jogos = valor / PRECO;
   const tamanhos = [...new Set(linhas.flatMap(p => p.partes.map(([d]) => d)))].sort((a, b) => b - a);
-  $('rotuloPossibilidades').textContent = `Apostas com ${tamanhos.join(', ').replace(/, (\d+)$/, ' e $1')} dezenas`;
+  $('rotuloPossibilidades').textContent = `${fixar ? 'Usar o saldo em apostas' : 'Apostas'} com ${tamanhos.join(', ').replace(/, (\d+)$/, ' e $1')} dezenas`;
   const muitas = total >= LIMITE_POSSIBILIDADES;
   $('tituloPossibilidades').classList.toggle('umaLinha', fixar);
   if (fixar) {
@@ -1080,9 +1082,6 @@ const abrirRoleta = (() => {
       lapis.closePath();
       lapis.fillStyle = d % 2 ? claro : verdeClaro;
       lapis.fill();
-      lapis.strokeStyle = papel;
-      lapis.lineWidth = 2;
-      lapis.stroke();
       lapis.fillStyle = d % 2 ? azul : verde;
       lapis.font = '500 26px Jost, sans-serif';
       lapis.textAlign = 'center';
@@ -1090,8 +1089,17 @@ const abrirRoleta = (() => {
       lapis.fillText(dois(d), 0, -RAIO + 46);
       lapis.restore();
     });
-    lapis.strokeStyle = verde;
+    // Fios entre as casas, no ocre da CAIXA. Por último, para nenhuma casa cobrir o fio da vizinha.
+    lapis.strokeStyle = '#f39200';
     lapis.lineWidth = 1.5;
+    lapis.beginPath();
+    naRoda.forEach((_, i) => {
+      const a = (i + .5) * p + angulo;
+      lapis.moveTo(0, 0);
+      lapis.lineTo(Math.sin(a) * RAIO, -Math.cos(a) * RAIO);
+    });
+    lapis.stroke();
+    lapis.strokeStyle = verde;
     lapis.beginPath(); lapis.arc(0, 0, RAIO, 0, VOLTA); lapis.stroke();
     lapis.fillStyle = papel;
     lapis.beginPath(); lapis.arc(0, 0, MIOLO, 0, VOLTA); lapis.fill(); lapis.stroke();
@@ -1519,8 +1527,41 @@ async function consultarCaixa(concurso = '') {
   const j = await r.json(), premio = f => +(j.listaRateioPremio || []).find(p => p.faixa === f)?.valorPremio || 0;
   const res = { numero: j.numero, data: j.dataApuracao, dezenas: (j.listaDezenas || []).map(Number), premios: [1, 2, 3].map(premio) };
   if (!resultadoValido(res) || (concurso && res.numero !== concurso)) throw new Error('Resposta inesperada da CAIXA');
-  return { ...res, proximo: j.numeroConcursoProximo, dataProximo: /^\d\d\/\d\d\/\d{4}$/.test(j.dataProximoConcurso) ? j.dataProximoConcurso : '' };
+  const completo = { ...res, ganhadores: (j.listaRateioPremio || []).find(p => p.faixa === 1)?.numeroDeGanhadores, especial: j.indicadorConcursoEspecial === 2, dataProximo: /^\d\d\/\d\d\/\d{4}$/.test(j.dataProximoConcurso) ? j.dataProximoConcurso : '' };
+  if (!concurso) mostrarUltimo(completo);
+  return completo;
 }
+// No alto de Minhas apostas, o último concurso publicado.
+let ultimoVisto = 0; // quando chegou a última resposta
+function mostrarUltimo(u) {
+  ultimoVisto = Date.now();
+  const virada = anoVirada(u);
+  $('tituloUltimo').textContent = virada ? `Mega da Virada ${virada}` : 'Último resultado da Mega-Sena';
+  $('dadosUltimo').innerHTML = blocoResultado(u, 'Último concurso:') + (u.dataProximo ? `<p class="suave">Próximo sorteio: ${u.dataProximo}.</p>` : '');
+  mostrarVirada(!virada);
+}
+// A Virada mais recente continua à vista depois que saem outros concursos. O resultado não muda, então dispensa nova consulta; trocar a cada ano.
+const VIRADA = { numero: 3100, data: '01/01/2027', dezenas: [5, 15, 35, 49, 54, 59], premios: [129299651, 20358.9, 408.78], ganhadores: 7, especial: true };
+// O sorteio da Virada pode sair em 31 de dezembro ou em 1º de janeiro; o nome leva o ano que termina.
+const anoVirada = u => u.especial && /^(31\/12|01\/01)/.test(u.data) ? +u.data.slice(6) - (u.data.startsWith('01') ? 1 : 0) : 0;
+function blocoResultado(u, nome = 'Concurso') {
+  const sena = u.ganhadores === 0 ? 'Ninguém acertou a Sena.' : inteiro(u.ganhadores, 1, 1e9) && u.premios[0] ? `Sena: ${plural(u.ganhadores, 'ganhador', 'ganhadores')}, ${reais(Math.round(u.premios[0] * 100))}${u.ganhadores > 1 ? ' cada' : ''}.` : '';
+  return `<div class="bolas">${u.dezenas.map(d => `<i>${dois(d)}</i>`).join(' ')}</div><p class="suave">${nome} ${num(u.numero)}, de ${u.data}.</p>${sena && `<p class="suave">${sena}</p>`}`;
+}
+function mostrarVirada(sim) {
+  $('virada').hidden = !sim;
+  $('virada').innerHTML = sim ? `<h3>Mega da Virada ${anoVirada(VIRADA)}</h3>${blocoResultado(VIRADA)}` : '';
+}
+async function buscarUltimo() {
+  if (Date.now() - ultimoVisto < 3e5) return; // vale por 5 minutos
+  if (!ultimoVisto) $('dadosUltimo').innerHTML = '<p class="suave">Consultando a CAIXA…</p>';
+  try { await consultarCaixa(); } catch {
+    if (ultimoVisto) return; // o resultado que já está na tela fica
+    mostrarVirada(true);
+    $('dadosUltimo').innerHTML = '<p class="suave">Não foi possível consultar a CAIXA agora.</p><button type="button">Tentar de novo</button>';
+  }
+}
+$('ultimo').addEventListener('click', e => { if (e.target.closest('button')) buscarUltimo(); });
 // Se a data do próximo já passou, a CAIXA ainda não publicou o resultado dele, e quem aposta agora concorre no seguinte.
 function proximoConcurso(u) {
   const [d, m, a] = u.dataProximo.split('/').map(Number), proximo = u.numero + 1;
@@ -1649,6 +1690,7 @@ function trocarTela() {
   scrollTo({ top: minhas ? 0 : rolagemGerador, behavior: 'instant' });
   (minhas ? $('tituloMinhas') : $('abrirMinhas')).focus({ preventScroll: true });
   medirFaixa();
+  if (minhas) buscarUltimo();
 }
 let ultimaRolagem = 0; // o navegador já rolou a página quando avisa a mudança de tela
 addEventListener('scroll', () => { if (location.hash !== '#minhas') ultimaRolagem = scrollY; }, { passive: true });
