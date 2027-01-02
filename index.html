@@ -462,11 +462,6 @@ html{scrollbar-gutter:stable} /* a barra de rolagem não empurra a faixa de valo
 #modosInicio{grid-column:1/-1}
 #consulta{grid-column:2/-1;display:flex;flex-direction:column}
 #consulta p{margin-top:6px;font-size:.95rem;line-height:1.4}
-#consulta .rolagem{flex:1 1 0;min-height:200px;overflow-y:auto;margin-top:8px}
-#consulta table{margin:0}#consulta :is(th,td){padding:0 4px}
-@media(max-width:1080px){#consulta :is(th,td){font-size:.8rem;padding:0 2px}}
-@media(min-width:1201px) and (max-width:1340px){#consulta :is(th,td){font-size:.87rem;padding:0 2px}}
-#consulta thead{position:sticky;top:0;background:var(--papel)}
 #blocoGerar{display:flex;align-items:center;gap:10px 18px}
 #gerar{flex:0 0 220px}
 #blocoGerar .aceite,#gerar[hidden]+.aceite{margin-top:0}
@@ -512,8 +507,7 @@ footer p,#direitos{margin:0}footer nav,#direitos{grid-column:1/-1}
     <div id="calculo"><dl class="legenda-dezenas" id="pontas"></dl><p id="notaJogos" class="suave">Cada combinação de 6&nbsp;dezenas é um jogo.</p></div>
     <div id="trava" role="status"></div>
   </div>
-  <section class="cartao fio" id="consulta" hidden><h2 id="tituloConsulta"></h2><p class="suave" id="sobreConsulta"></p>
-    <div class="rolagem" tabindex="0" role="group" aria-labelledby="tituloConsulta"><table id="tabelaConsulta"><thead><tr><th>Apostas</th><th>Dezenas</th><th>Quina</th><th>Quadra</th></tr></thead><tbody></tbody></table></div></section>
+  <section class="cartao fio" id="consulta" hidden><h2>Possibilidades</h2><p class="suave">Escolha ou digite o valor máximo para ver as possibilidades.</p></section>
   <div class="cartao fio" id="blocoFixas" hidden><details><summary>Seus números (opcional)</summary>
     <p class="suave" id="ajudaFixas">Marque os números que devem entrar em todas as apostas. O GAMES sorteia os outros.</p>
     <div class="volante" id="fixas" role="group" aria-label="Seus números"></div>
@@ -747,7 +741,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.6'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.7'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -894,18 +888,6 @@ function compactar() {
 }
 // Mantém o foco no campo enquanto se usa a faixa; sem isso ela fecharia antes do clique.
 $('inicio').addEventListener('mousedown', e => e.preventDefault());
-// Antes do valor máximo: quantas apostas de cada tamanho o preço de uma aposta de n dezenas paga.
-function mostrarConsulta(n) {
-  $('consulta').hidden = !n;
-  if (!n) return;
-  const preco = jogosSimples(n) * PRECO;
-  $('tituloConsulta').textContent = `Possibilidades com ${reais(preco)}`;
-  $('sobreConsulta').textContent = `O preço de uma aposta de ${n}\u00a0dezenas, usado em apostas de um só tamanho. Com o valor máximo definido, as possibilidades dele aparecem no lugar destas.`;
-  $('tabelaConsulta').tBodies[0].innerHTML = Array.from({ length: n - 5 }, (_, i) => n - i).map(d => {
-    const quantidade = Math.floor(preco / (jogosSimples(d) * PRECO)), itens = [{ dezenas: d, quantidade }];
-    return linha([num(quantidade), d, chance(chanceConjunta(itens, 5)), chance(chanceConjunta(itens, 4))]);
-  }).join('');
-}
 function atualizar() {
   const centavos = Math.round(+$('valor').value * 100);
   const variavel = modoAtual() === 'variavel', escolher = modoAtual() === 'escolher';
@@ -966,7 +948,7 @@ function atualizar() {
   $('calculo').hidden = variavel && !valido;
   if (variavel) $('trava').textContent = '';
   $('qtd').textContent = dois(n);
-  mostrarConsulta(consulta ? n : 0);
+  $('consulta').hidden = !consulta; // sem valor máximo não há possibilidades: o quadro só pede o valor
   for (const b of $('modosInicio').children) b.setAttribute('aria-pressed', b.value === modoAtual());
   [$('tituloModo').textContent, $('ajuda').textContent] = MODOS[modoAtual()];
   $('erro').textContent = erro;
@@ -1038,8 +1020,7 @@ $('limparFixas').addEventListener('click', () => { mudarFixas([]); $('fixas').fi
 const limiteDezenas = centavos => { let n = 6; while (n < MAX_DEZENAS && jogosSimples(n + 1) * PRECO <= centavos) n++; return n; };
 // Valor novo: o seletor vai para a maior aposta que ele paga; a pessoa pode diminuir depois.
 function acompanhar() {
-  // Sem valor no computador, a calculadora começa em 9 dezenas, para a tabela ao lado já mostrar vários tamanhos.
-  const limite = !$('valor').value && computador.matches ? 9 : limiteDezenas(Math.round(+$('valor').value * 100));
+  const limite = limiteDezenas(Math.round(+$('valor').value * 100));
   $('dezenas').max = limite; // primeiro o limite: o campo corta valores acima dele
   $('dezenas').value = limite;
 }
