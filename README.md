@@ -87,4 +87,4 @@ O arquivo sai na pasta `dist`. Antes de cada publicação, aumente `VERSAO` no `
 
 ## Licença
 
-Código sob a [licença MIT](LICENSE). Fonte [Jost](https://github.com/indestructible-type/Jost) sob a [SIL OFL 1.1](assets/fontes/OFL.txt). Mega-Sena e CAIXA são marcas de seus titulares e não são cobertas por essas licenças.
+© 2026–2027 WattsBR. Código sob a [licença MIT](LICENSE). Fonte [Jost](https://github.com/indestructible-type/Jost) sob a [SIL OFL 1.1](assets/fontes/OFL.txt). Mega-Sena e CAIXA são marcas de seus titulares e não são cobertas por essas licenças.
