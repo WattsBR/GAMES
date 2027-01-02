@@ -493,7 +493,7 @@ footer p{margin:0}footer nav{grid-column:1/-1}
 <section id="controles" aria-label="Valor e forma de uso"><div>
   <div id="inicio"><span class="rotulo" id="rotuloFaixa">Escolha um valor ou digite</span><div class="trilha"><button type="button" id="valoresAntes" aria-label="Valores menores">‹</button><div class="atalhos" id="atalhos" role="group" aria-labelledby="rotuloFaixa"></div><button type="button" id="valoresDepois" aria-label="Valores maiores">›</button></div></div>
   <label for="valor">Valor máximo</label><div class="dinheiro"><span class="suave">R$</span><span class="numero"><input id="valor" form="form" type="number" inputmode="decimal" min="6" max="232560" step="6" placeholder="0,00" aria-describedby="erro aviso"><span id="formatado" aria-hidden="true"></span></span></div>
-  <span class="rotulo" id="rotuloModos">Como usar o dinheiro</span><div class="modos" role="radiogroup" aria-labelledby="rotuloModos" aria-describedby="ajuda"><label><input form="form" type="radio" name="modo" value="escolher">Escolher</label><label><input form="form" type="radio" name="modo" value="fixo">Fixar</label><label><input form="form" type="radio" name="modo" value="variavel" checked>Distribuir</label></div>
+  <span class="rotulo" id="rotuloModos">Como usar o dinheiro</span><div class="modos" role="radiogroup" aria-labelledby="rotuloModos" aria-describedby="ajuda"><label><input form="form" type="radio" name="modo" value="escolher" checked>Escolher</label><label><input form="form" type="radio" name="modo" value="fixo">Fixar</label><label><input form="form" type="radio" name="modo" value="variavel">Distribuir</label></div>
   <p id="erro" role="alert"></p><div id="aviso" role="status"></div>
 </div></section>
 </div>
@@ -558,7 +558,7 @@ footer p{margin:0}footer nav{grid-column:1/-1}
     <div class="topo"><h2 id="titulo" tabindex="-1"></h2><div class="acoes"><button type="button" id="salvar">Salvar</button><button type="button" id="compartilhar">Compartilhar</button><button type="button" id="copiar">Copiar</button><button type="button" id="baixar">Baixar TXT</button><button type="button" id="imprimir">Imprimir</button></div></div>
     <p id="avisoSalvar" role="status"></p>
     <p id="chance" class="chances suave"></p>
-    <div id="divisao"><label for="pessoas">Dividir entre</label><input id="pessoas" type="number" inputmode="numeric" min="2" max="100" placeholder="nº" aria-describedby="cadaUm"><span>pessoas</span><p id="cadaUm" class="suave" role="status"></p></div>
+    <div id="divisao"><label for="pessoas">Dividir entre</label><input id="pessoas" type="number" inputmode="numeric" min="1" max="100" placeholder="nº" aria-describedby="cadaUm"><span id="nomePessoas">pessoas</span><p id="cadaUm" class="suave" role="status"></p></div>
     <ol id="lista"></ol>
     <button type="button" id="mais" hidden>Mostrar mais</button>
     <button type="button" id="cancelar">Cancelar</button>
@@ -744,7 +744,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.4'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.5'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -826,7 +826,7 @@ for (const [botao, destino, volta] of [['verSobras', 'Sobra', 'verPrincipal'], [
   $(botao).addEventListener('click', () => { marcar(atual[destino]); $(volta).focus({ preventScroll: true }); });
 // Quando a janela muda de tamanho, os volantes e as setas se refazem.
 function refazerVolantes() {
-  if (!gerado.length) { if (!$('valor').value) { acompanhar(); atualizar(); } return; }
+  if (!gerado.length) { if (!$('valor').value) { acompanhar(); atualizar(); } return mostrarDivisao(); }
   const i = atual[naFrente], p = principais();
   if (p < gerado.length) marcar(i < p ? Math.max(atual.Sobra, p) : Math.max(atual[''], 0));
   marcar(i);
@@ -986,6 +986,7 @@ function atualizar() {
   $('volante').parentElement.classList.remove('atras');
   $('sobras').classList.add('atras');
   $('verSobras').hidden = $('verPrincipal').hidden = true;
+  mostrarDivisao();
 }
 
 $('fixas').innerHTML = Array.from({ length: 60 }, (_, k) => `<button type="button" value="${k + 1}">${dois(k + 1)}</button>`).join('');
@@ -1177,9 +1178,18 @@ function partesIguais(custo, n) {
 function divisao() {
   const t = $('pessoas').value, n = +t;
   if (!t && !$('pessoas').validity.badInput) return '';
-  return inteiro(n, 2, 100) ? partesIguais(plano.custo, n) : 'Digite de 2 a 100 pessoas.';
+  if (n === 1) return `1 pessoa paga ${reais(plano.custo)}.`;
+  return inteiro(n, 2, 100) ? partesIguais(plano.custo, n) : 'Digite de 1 a 100 pessoas.';
 }
-const mostrarDivisao = () => { $('cadaUm').textContent = divisao(); };
+// No computador a divisão já aparece antes de gerar, junto das possibilidades; depois, passa para as apostas geradas.
+function mostrarDivisao() {
+  const antes = computador.matches && !gerado.length, bloco = $('divisao');
+  const lugar = !antes ? $('resultado') : modoAtual() === 'escolher' ? $('possibilidades') : $('cabe');
+  if (bloco.parentElement !== lugar) lugar.insertBefore(bloco, antes ? null : $('lista'));
+  bloco.hidden = antes && !plano.apostas;
+  $('cadaUm').textContent = divisao();
+  $('nomePessoas').textContent = +$('pessoas').value === 1 ? 'pessoa' : 'pessoas';
+}
 $('pessoas').addEventListener('input', mostrarDivisao);
 // O papel leva todas as apostas, mesmo as que ainda não foram abertas em Mostrar mais.
 function prepararPapel() {
