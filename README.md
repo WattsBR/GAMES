@@ -16,16 +16,20 @@ O GAMES não faz sugestões de apostas. O que ele faz são simulações: a parti
 
 ## O que faz
 
-- Sorteia de 6 a 12 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
-- Abre sem valor definido. Você digita o valor máximo ou toca em um dos valores da **Faixa de valores**, que fica sempre visível para alternar e comparar as possibilidades. Se você digitar um valor, a faixa nunca passa dele.
+- Sorteia de 6 a 20 dezenas por aposta, entre 01 e 60, com `crypto.getRandomValues`.
+- Abre sem valor definido. Você digita o valor máximo ou toca em um dos valores de **Escolha um valor ou digite**, no topo, de R$ 6,00 a R$ 504,00, de 6 em 6. Com o valor definido, o topo encolhe para duas linhas, e a faixa de valores abre de novo ao tocar no campo. Se você digitar um valor, nenhum valor oferecido passa dele.
 - Calcula os jogos simples de cada aposta: C(n, 6), a R$ 6,00 por jogo.
-- No modo **Escolher**, uma tabela mostra as possibilidades que usam o valor inteiro com a quantidade de dezenas do seletor, e você toca em **Gerar apostas** na que preferir. Depois de gerar, dá para tocar em uma aposta e trocar, no volante, as dezenas dela, sem alterar a quantidade. No modo **Fixar**, todas as apostas têm a mesma quantidade de dezenas. Se sobrar saldo, ele mostra com quais apostas menores dá para completar o valor. No modo **Distribuir**, o saldo é completado com apostas de menos dezenas.
-- O seletor de dezenas acompanha o valor máximo: vai para a maior aposta que ele paga, até 12 dezenas, e você pode diminuir.
-- Mostra as apostas em um volante. As menores, que completam o saldo, ficam em um volante das sobras.
-- Mostra a chance de Sena do conjunto, sem contar jogos repetidos.
-- Copia as apostas ou baixa em TXT. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas.
+- No modo **Escolher**, uma tabela mostra as possibilidades que usam o valor inteiro com a quantidade de dezenas do seletor, e você toca em **Gerar apostas** na que preferir, ou usa o botão abaixo da tabela para gerar a que está em destaque. Depois de gerar, dá para tocar em uma aposta e trocar, no volante, as dezenas dela, sem alterar a quantidade. No modo **Fixar**, todas as apostas têm a mesma quantidade de dezenas. Se sobrar saldo, ele mostra com quais apostas menores dá para completar o valor. Elas aparecem na lista como **Aposta complementar**, e a tabela volta se você cancelar. No modo **Distribuir**, não há seletor: o GAMES usa o maior número de dezenas que o valor paga, e o saldo é completado com apostas de menos dezenas.
+- Nos modos **Escolher** e **Fixar**, o seletor de dezenas acompanha o valor máximo: vai para a maior aposta que ele paga, até 20 dezenas, e você pode diminuir. O valor máximo aceito é R$ 232.560,00, o preço de uma aposta de 20 dezenas.
+- Em **Seus números**, você marca os números que devem entrar em todas as apostas, e o GAMES sorteia os outros.
+- Mostra as apostas em um volante. No modo **Distribuir**, as menores, que completam o saldo, ficam em um volante das sobras.
+- Mostra as chances aproximadas de Sena, Quina e Quadra do conjunto. Na Sena, não conta jogos repetidos.
+- Se você mudar o valor, o modo ou as dezenas depois de gerar, **Recuperar** traz de volta as que saíram da tela.
+- **Salvar** guarda as apostas no aparelho. Em **Minhas apostas**, **Conferir** busca o resultado do concurso no site da CAIXA e mostra os acertos, os prêmios e o valor pelo rateio divulgado.
+- **Compartilhar** envia as apostas por outro aplicativo, como o WhatsApp.
+- Copia as apostas ou baixa em TXT. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde, no modo **Escolher**, a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas, ou até gerar todas.
 - Tem modo claro e escuro: segue o aparelho, e o botão no topo troca na hora.
-- Funciona sem internet depois da primeira visita.
+- Funciona sem internet depois da primeira visita, menos a conferência de resultados.
 - Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.
 
 O preço de R$ 6,00 e as chances de Sena conferem com a [página da Mega-Sena nas Loterias CAIXA](https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx), consultada em 31 de dezembro de 2026. Confira o valor atual nos canais oficiais antes de apostar.
@@ -45,7 +49,7 @@ O instalador não tem assinatura digital, então o Windows pode mostrar um alert
 
 ## Privacidade
 
-O GAMES não pede cadastro, não usa cookies e não envia a ninguém o que você digita. Com internet, o programa consulta o site para saber se há versão nova. O site é hospedado no GitHub, que registra o endereço IP dos visitantes por segurança. Veja a [Política de privacidade](https://wattsbr.github.io/GAMES/privacidade.html), escrita de acordo com a LGPD.
+O GAMES não pede cadastro, não usa cookies e não envia a ninguém o que você digita. As apostas salvas ficam só no aparelho. Ao salvar ou conferir, o programa consulta o site da CAIXA, que recebe o endereço IP e, na conferência, o número do concurso, mas não as apostas. Com internet, o programa consulta o site para saber se há versão nova. O site é hospedado no GitHub, que registra o endereço IP dos visitantes por segurança. Veja a [Política de privacidade](https://wattsbr.github.io/GAMES/privacidade.html), escrita de acordo com a LGPD.
 
 ## Jogo responsável
 
