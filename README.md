@@ -39,11 +39,11 @@ A neutralidade não aumenta a chance de ganhar: toda combinação de 6 dezenas t
 - **Sortear na roleta**, no volante, sorteia de novo a aposta que está nele, uma dezena por giro: arraste a roleta ou toque em **Girar**. **Completar** sorteia de uma vez as que faltam, e a aposta só muda quando você toca em **Usar esta aposta**. As dezenas da roleta têm todas a mesma chance, e a força do giro não muda o resultado. O som pode ser desligado no alto da janela.
 - Mostra as chances aproximadas de Sena, Quina e Quadra do conjunto. Na Sena, não conta jogos repetidos.
 - Se você mudar o valor, o modo ou as dezenas depois de gerar, **Recuperar** traz de volta as que saíram da tela.
-- **Salvar** guarda as apostas no aparelho. **Minhas apostas** mostra o último resultado da Mega-Sena e o da Mega da Virada, e **Conferir** busca o resultado do concurso no site da CAIXA e mostra os acertos, os prêmios e o valor pelo rateio divulgado.
+- **Salvar** guarda as apostas no aparelho. **Minhas apostas** mostra o último resultado da Mega-Sena e o da Mega da Virada, e confere sozinha as apostas cujo concurso já foi sorteado: busca o resultado no site da CAIXA e mostra a aposta com mais acertos, com as dezenas acertadas em verde, os prêmios e o valor pelo rateio divulgado. **Conferir** faz o mesmo quando você muda o concurso.
 - **Compartilhar** envia as apostas por outro aplicativo, como o WhatsApp.
 - **Dividir entre** mostra quanto cada pessoa paga, com a soma sempre igual ao valor das apostas. É só uma conta: não é o bolão oficial da CAIXA.
 - **Imprimir** põe no papel, ou em PDF, só a lista das apostas.
-- Copia as apostas ou baixa em TXT. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde, no modo **Escolher**, a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas, ou até gerar todas.
+- Copia as apostas ou baixa em TXT, no arquivo `games-apostas-mega-sena.txt`, que vai para a pasta de downloads do aparelho. **Cancelar**, no fim da lista, descarta as apostas e volta para a tabela, onde, no modo **Escolher**, a possibilidade aparece como **Já geradas** até você mudar o valor ou as dezenas, ou até gerar todas.
 - Tem modo claro e escuro: segue o aparelho, e o botão no topo troca na hora.
 - Funciona sem internet depois da primeira visita, menos a conferência de resultados.
 - Atualiza sozinho: com internet, confere a versão publicada ao abrir, ao voltar para a tela e a cada hora. Se você já estiver usando, avisa antes de trocar. O link **Procurar atualização**, no rodapé, confere na hora.

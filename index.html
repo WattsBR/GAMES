@@ -286,6 +286,7 @@ footer button:hover{background:none}
 #minhas .bolas i,.salva .dezenas i.acertou{background:var(--cheio);color:#fff}
 .salva .dezenas i{background:none;border:1.5px solid var(--linha);color:var(--tinta)}
 .salva .dezenas i.acertou{border-color:var(--cheio)}
+.salva .melhor{margin:8px 0 10px}.salva .melhor .dezenas{margin-top:5px}
 .salva .premio{font-weight:600;color:var(--verde-texto)}
 .salva summary{font-size:1rem;color:var(--azul)}
 .salva ol{margin-top:8px}.salva li{padding:9px 0;border-top:1px solid var(--linha)}.salva li b{display:block;margin-bottom:5px;font-weight:500}
@@ -635,7 +636,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.2.2'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.2.3'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -1446,9 +1447,11 @@ $('copiar').addEventListener('click', async () => {
   $('copiar').textContent = msg;
   setTimeout(() => $('copiar').textContent = 'Copiar', 2000);
 });
+const ARQUIVO = 'games-apostas-mega-sena.txt'; // o navegador não deixa um site criar subpasta, então o nome identifica o GAMES
 $('baixar').addEventListener('click', () => {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([texto()], { type: 'text/plain' }));
-  a.href = url; a.download = 'apostas-mega-sena.txt'; a.click(); salvas = true;
+  a.href = url; a.download = ARQUIVO; a.click(); salvas = true;
+  $('avisoSalvar').textContent = `O arquivo ${ARQUIVO} vai para a pasta de downloads do seu aparelho.`;
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 // Texto para mandar a alguém. Listas grandes vão como arquivo, porque os aplicativos cortam mensagens longas.
@@ -1457,7 +1460,7 @@ async function compartilhar(apostas, custo) {
   const linhas = apostas.map((a, i) => `${i + 1}) ${a.map(dois).join(' ')}`).join('\n');
   const dados = { title: titulo, text: `${titulo}\n\n${linhas}\n\nFeito no GAMES: ${SITE}` };
   if (apostas.length > 50) {
-    const arquivos = { title: titulo, files: [new File([dados.text], 'apostas-mega-sena.txt', { type: 'text/plain' })] };
+    const arquivos = { title: titulo, files: [new File([dados.text], ARQUIVO, { type: 'text/plain' })] };
     if (navigator.canShare?.(arquivos)) { await navigator.share(arquivos); return true; }
   }
   if (navigator.share) { await navigator.share(dados); return true; }
@@ -1539,9 +1542,10 @@ async function consultarCaixa(concurso = '') {
   return completo;
 }
 // No alto de Minhas apostas, o último concurso publicado.
-let ultimoVisto = 0; // quando chegou a última resposta
+let ultimoVisto = 0, ultimoPublicado = null; // quando chegou a última resposta, e qual foi
 function mostrarUltimo(u) {
   ultimoVisto = Date.now();
+  ultimoPublicado = u;
   const virada = anoVirada(u);
   $('tituloUltimo').textContent = virada ? `Mega da Virada ${virada}` : 'Último resultado da Mega-Sena';
   $('dadosUltimo').innerHTML = blocoResultado(u, 'Último concurso:') + (u.dataProximo ? `<p class="suave">Próximo sorteio: ${u.dataProximo}.</p>` : '');
@@ -1568,7 +1572,7 @@ async function buscarUltimo() {
     $('dadosUltimo').innerHTML = '<p class="suave">Não foi possível consultar a CAIXA agora.</p><button type="button">Tentar de novo</button>';
   }
 }
-$('ultimo').addEventListener('click', e => { if (e.target.closest('button')) buscarUltimo(); });
+$('ultimo').addEventListener('click', e => { if (e.target.closest('button')) conferirSozinho(); });
 // Se a data do próximo já passou, a CAIXA ainda não publicou o resultado dele, e quem aposta agora concorre no seguinte.
 function proximoConcurso(u) {
   const [d, m, a] = u.dataProximo.split('/').map(Number), proximo = u.numero + 1;
@@ -1576,15 +1580,21 @@ function proximoConcurso(u) {
 }
 
 const avisos = {}; // mensagem da última conferência de cada grupo
+const acertosDe = (a, sorteadas) => lerDezenas(a).filter(d => sorteadas.has(d)).length;
+const marcarAcertos = (ds, sorteadas) => `<span class="dezenas">${ds.map(d => `<i${sorteadas.has(d) ? ' class="acertou"' : ''}>${dois(d)}</i>`).join(' ')}</span>`;
+// A aposta com mais acertos aparece no cartão, sem precisar abrir a lista.
+function melhorAposta(r) {
+  const sorteadas = new Set(r.resultado.dezenas), acertos = r.apostas.map(a => acertosDe(a, sorteadas)), mais = Math.max(...acertos), i = acertos.indexOf(mais);
+  if (!mais) return `<p>Nenhum acerto${r.apostas.length > 1 ? ' nas apostas deste grupo' : ''}.</p>`;
+  const iguais = acertos.filter(x => x === mais).length - 1, quantos = plural(mais, 'acerto', 'acertos');
+  return `<div class="melhor"><p>${r.apostas.length === 1 ? `Sua aposta: ${quantos}` : `Melhor: aposta ${num(i + 1)}, ${quantos}`}${iguais ? ` (mais ${num(iguais)} com ${mais})` : ''}</p>${marcarAcertos(lerDezenas(r.apostas[i]), sorteadas)}</div>`;
+}
 function resumoResultado(r) {
   const sorteadas = new Set(r.resultado.dezenas), total = [0, 0, 0];
-  let melhor = 0;
   for (const a of r.apostas) {
-    const ds = lerDezenas(a), acertos = ds.filter(d => sorteadas.has(d)).length;
-    melhor = Math.max(melhor, acertos);
-    premiosDe(ds.length, acertos).forEach((q, i) => { total[i] += q; });
+    premiosDe(lerDezenas(a).length, acertosDe(a, sorteadas)).forEach((q, i) => { total[i] += q; });
   }
-  if (!total.some(Boolean)) return `<p>Nenhuma aposta premiada. Melhor resultado: ${plural(melhor, 'acerto', 'acertos')}.</p>`;
+  if (!total.some(Boolean)) return '<p>Nenhuma aposta premiada.</p>';
   const nomes = [['Sena', 'Senas'], ['Quina', 'Quinas'], ['Quadra', 'Quadras']], lista = total.map((q, i) => q ? plural(q, ...nomes[i]) : '').filter(Boolean);
   const falta = total.some((q, i) => q && !r.resultado.premios[i]), valor = Math.round(total.reduce((t, q, i) => t + q * r.resultado.premios[i], 0) * 100);
   return `<p class="premio">Apostas premiadas: ${lista.join(', ').replace(/, ([^,]*)$/, ' e $1')}.</p><p>${falta ? 'O valor dos prêmios ainda não foi divulgado. Confira de novo mais tarde.' : `Valor pelo rateio divulgado: ${reais(valor)}.`} Confirme no canal oficial da CAIXA.</p>`;
@@ -1594,7 +1604,7 @@ function cartaoSalva(r) {
   return `<section class="cartao fio salva" data-id="${r.id}"><h3>${plural(jogos, 'aposta', 'apostas')} por ${reais(r.valor)}</h3><p class="suave">${jogos === 1 ? 'Salva' : 'Salvas'} em ${new Date(r.criada).toLocaleDateString('pt-BR')}</p>
     <form novalidate><label>Concurso<input type="number" inputmode="numeric" min="1" max="99999" value="${r.concurso ?? ''}"></label><button>${res ? 'Conferir de novo' : 'Conferir'}</button></form>
     <div role="status">${avisos[r.id] ? `<p>${avisos[r.id]}</p>` : ''}</div>
-    ${res ? `<p class="suave">Resultado do concurso ${num(res.numero)}, de ${res.data}:</p><div class="bolas">${res.dezenas.map(d => `<i>${dois(d)}</i>`).join(' ')}</div>${resumoResultado(r)}` : ''}
+    ${res ? `<p class="suave">Resultado do concurso ${num(res.numero)}, de ${res.data}:</p><div class="bolas">${res.dezenas.map(d => `<i>${dois(d)}</i>`).join(' ')}</div>${resumoResultado(r)}${melhorAposta(r)}` : ''}
     <details><summary>Ver as apostas</summary><ol></ol><button type="button" data-acao="mais" hidden>Mostrar mais</button></details>
     <div class="acoes"><button type="button" data-acao="compartilhar">Compartilhar</button><button type="button" data-acao="excluir">Excluir</button></div></section>`;
 }
@@ -1603,15 +1613,45 @@ function mostrarMinhas() {
   $('listaMinhas').innerHTML = lista.map(cartaoSalva).join('') || '<p class="cartao">Você ainda não salvou apostas. Gere as apostas e toque em <b>Salvar</b>.</p>';
   for (const c of document.querySelectorAll('.salva')) if (abertas.has(c.dataset.id)) c.querySelector('details').open = true;
 }
+// Troca só o cartão que mudou, para não atrapalhar quem está mexendo em outro.
+function atualizarCartao(id) {
+  const velho = document.querySelector(`.salva[data-id="${id}"]`), r = lerSalvas().find(x => x.id === id), foco = velho?.contains(document.activeElement);
+  if (!velho || !r || foco && document.activeElement.matches('input')) return;
+  const aberta = velho.querySelector('details').open;
+  velho.outerHTML = cartaoSalva(r);
+  const novo = document.querySelector(`.salva[data-id="${id}"]`);
+  novo.querySelector('details').open = aberta;
+  if (foco) novo.querySelector('form button').focus({ preventScroll: true });
+}
+// Ao abrir a tela, confere sozinho os grupos cujo concurso já saiu e ainda não têm resultado, ou têm um sem o valor dos prêmios.
+let conferindo = false;
+async function conferirSozinho() {
+  if (conferindo) return;
+  conferindo = true;
+  try {
+    await buscarUltimo();
+    const ultimo = ultimoPublicado, falta = r => r.concurso && (!r.resultado || !r.resultado.premios[2]);
+    if (!ultimo) return;
+    const concursos = [...new Set(lerSalvas().filter(r => falta(r) && r.concurso <= ultimo.numero).map(r => r.concurso))];
+    for (const concurso of concursos) {
+      if ($('minhas').hidden) return;
+      try {
+        const { numero, data, dezenas, premios } = concurso === ultimo.numero ? ultimo : await consultarCaixa(concurso);
+        for (const r of lerSalvas()) if (r.concurso === concurso && falta(r) && mudarSalva(r.id, { resultado: { numero, data, dezenas, premios } })) { delete avisos[r.id]; atualizarCartao(r.id); }
+      } catch {} // continua o botão Conferir, que explica o que houve
+    }
+  } finally { conferindo = false; }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('minhas').hidden) conferirSozinho(); });
 // As que mais acertaram vêm primeiro, com o número que tinham na lista.
 function listarSalva(cartao) {
   const r = lerSalvas().find(x => x.id === +cartao.dataset.id), ol = cartao.querySelector('ol');
   if (!r) return;
   const sorteadas = new Set(r.resultado?.dezenas), inicio = ol.children.length;
-  const todas = r.apostas.map((a, i) => { const ds = lerDezenas(a); return { i, ds, acertos: ds.filter(d => sorteadas.has(d)).length }; });
+  const todas = r.apostas.map((a, i) => { const ds = lerDezenas(a); return { i, ds, acertos: acertosDe(a, sorteadas) }; });
   if (r.resultado) todas.sort((a, b) => b.acertos - a.acertos || a.i - b.i);
   ol.insertAdjacentHTML('beforeend', todas.slice(inicio, inicio + LOTE).map(({ i, ds, acertos }) =>
-    `<li><b>Aposta ${num(i + 1)}${r.resultado ? `: ${plural(acertos, 'acerto', 'acertos')}` : ''}</b><span class="dezenas">${ds.map(d => `<i${sorteadas.has(d) ? ' class="acertou"' : ''}>${dois(d)}</i>`).join(' ')}</span></li>`).join(''));
+    `<li><b>Aposta ${num(i + 1)}${r.resultado ? `: ${plural(acertos, 'acerto', 'acertos')}` : ''}</b>${marcarAcertos(ds, sorteadas)}</li>`).join(''));
   cartao.querySelector('[data-acao=mais]').hidden = ol.children.length >= todas.length;
 }
 $('listaMinhas').addEventListener('toggle', e => { if (e.target.open && !e.target.querySelector('li')) listarSalva(e.target.closest('.salva')); }, true);
@@ -1697,7 +1737,7 @@ function trocarTela() {
   scrollTo({ top: minhas ? 0 : rolagemGerador, behavior: 'instant' });
   (minhas ? $('tituloMinhas') : $('abrirMinhas')).focus({ preventScroll: true });
   medirFaixa();
-  if (minhas) buscarUltimo();
+  if (minhas) conferirSozinho();
 }
 let ultimaRolagem = 0; // o navegador já rolou a página quando avisa a mudança de tela
 addEventListener('scroll', () => { if (location.hash !== '#minhas') ultimaRolagem = scrollY; }, { passive: true });
