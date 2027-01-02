@@ -56,10 +56,10 @@ p,li{text-wrap:pretty}h2,#notaJogos{text-wrap:balance} /* sem palavra sozinha na
 #inicio{min-width:0;grid-column:1/-1;grid-row:1;font-size:.85rem;line-height:1.2;margin-bottom:3px}
 #controles label[for=valor],#rotuloModos{grid-row:2;line-height:1.3;white-space:nowrap}
 #controles .dinheiro,#controles .modos{grid-row:3}
-#controles #aviso,#controles #erro{margin-top:4px}
+#controles #aviso{grid-row:5;margin-top:3px;color:var(--suave);font-size:.8rem;font-weight:500;line-height:1.3}#controles #erro{margin-top:3px}
 #erro,#aviso{grid-column:1/-1}
 .rotulo{font-weight:600}
-#rotuloModos{text-align:center}
+#rotuloModos,label[for=valor]{text-align:center}
 /* Com o valor definido, só os títulos e os campos ficam fixos; a faixa de valores abre por baixo ao tocar no campo. */
 #controles{position:relative}
 .compacto #inicio{position:absolute;top:100%;left:0;right:0;z-index:1;margin:0;padding:5px 24px 8px;background:var(--papel);border-bottom:1px solid var(--linha);box-shadow:0 10px 18px #0a1f3326}
@@ -147,25 +147,34 @@ input[type=range]{width:100%;margin:12px 0 0;height:26px;accent-color:var(--azul
 button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1.5px solid var(--azul);background:var(--papel);color:var(--azul);cursor:pointer;transition:background .15s}
 button:hover{background:var(--claro)}
 button:disabled{opacity:.4;cursor:not-allowed}
-.principal{background:var(--papel);border-color:var(--verde);color:var(--verde);font-size:1.15rem;font-weight:700;padding:14px;width:100%}
+.principal{background:var(--papel);border-color:var(--verde);color:var(--verde);font-size:1.15rem;font-weight:700;height:46px;padding:0 14px;width:100%} /* a mesma altura de Seus números fechado */
 .principal:hover{background:var(--verde-claro)}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 #titulo:focus{outline:0}
-#trava,#avisoSobra{margin-top:10px}
-#aviso,#trava,#avisoSobra{padding:10px 12px;border-radius:10px;background:var(--aviso);font-size:.95rem;line-height:1.4}
-#aviso:empty,#trava:empty,#avisoSobra:empty{display:none}
+#trava{margin-top:10px}
+#trava{padding:10px 12px;border-radius:10px;background:var(--aviso);font-size:.95rem;line-height:1.4}
+#aviso:empty,#trava:empty{display:none}
 #novidade{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 14px;background:var(--aviso)}
 #recuperar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:10;width:max-content;max-width:calc(100% - 20px);display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--azul);border-radius:12px;background:var(--papel);box-shadow:0 6px 24px #0a1f3340;font-size:.95rem;line-height:1.3}
 .emMinhas #recuperar{display:none}
 #recuperar button{padding:6px 12px;flex:none}
 #novidade button{padding:6px 12px}
-#controles #aviso{padding:5px 12px;font-size:.9rem}
-#avisoSobra>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#avisoSobra button{flex:1 0 auto;padding:6px 10px;font-size:.9rem}
+#reduzir{width:100%;margin-top:10px;padding:6px 10px;font-size:.9rem}
 #possibilidades:focus{outline:0}
 #sobrePossibilidades{margin-top:6px;font-size:.95rem;line-height:1.4}
-#maisPossibilidades{margin-top:12px}
-.alta{max-height:352px;overflow-y:auto}
+#pePossibilidades{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#pePossibilidades:not(:has(>button:not([hidden]))){display:none}
+#maisPossibilidades,#mais{padding:4px 10px;font-size:.8rem;line-height:1.3;border-radius:8px}
+/* Setas discretas em cima e embaixo dos botões Gerar: só aparecem na direção em que ainda há linhas. */
+#possibilidades .seta{display:grid;place-items:center;width:100%;height:28px;margin:0 0 0 auto;padding:0;border:0;background:none}
+#possibilidades .seta::after{content:none}
+.seta svg{width:14px;height:9px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#possibilidades .seta.fim{visibility:hidden}
+.alta{max-height:352px;overflow-y:auto;scrollbar-gutter:stable;margin-right:-10px;padding-right:4px} /* a barra fica na margem do bloco, sem encostar nos botões */
+/* Barra de rolagem fina, sem setas. O Firefox só aceita a forma padrão. */
+.rolagem::-webkit-scrollbar{width:6px;height:6px}
+.rolagem::-webkit-scrollbar-thumb{background:#8fa3b3;border-radius:3px}
+@supports not selector(::-webkit-scrollbar){.rolagem{scrollbar-width:thin;scrollbar-color:#8fa3b3 transparent}}
 #rotuloPossibilidades{margin-top:16px;font-weight:600}
 #tabelaPossibilidades{border-collapse:separate;border-spacing:0;margin-top:4px}
 #tabelaPossibilidades th,#tabelaPossibilidades td{text-align:center;font-size:1rem}
@@ -185,7 +194,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #possibilidades{container-type:inline-size}
 @container (max-width:600px){.longo{display:none}#tabelaPossibilidades th,#tabelaPossibilidades td{padding:0 2px}#tabelaPossibilidades :is(th,td):last-child,#tabelaPossibilidades tbody tr.atual td:last-child{padding-left:8px}}
 #resumoPossibilidade{margin-top:10px;font-size:.95rem;line-height:1.4}
-#erro{color:var(--erro);font-weight:600}
+#erro{grid-row:4;color:var(--erro);font-size:.8rem;font-weight:500;line-height:1.3} /* embaixo do campo, discreto */
+.compacto #inicio:has(.trilha[style*=hidden]){display:none} /* sem valores a oferecer, a faixa não abre vazia */
 #erro:empty{display:none}
 .volante{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:16px}
 .volante span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:50%;font-size:clamp(.8rem,1.4vw,1rem);font-weight:600;color:var(--suave)}
@@ -253,6 +263,7 @@ footer a,.aceite a,.fonte a{color:var(--azul)}
 footer button{padding:0;border:0;border-radius:3px;background:none;font-weight:400;text-decoration:underline}
 footer button:hover{background:none}
 .aceite{font-size:.875rem;line-height:1.4;margin-top:10px}
+#gerar[hidden]+.aceite{margin-top:-10px} /* sem o botão, a frase fica junto da tabela */
 #minhas{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:860px}
 #listaMinhas{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .botao{display:inline-block;padding:9px 15px;border:1.5px solid var(--azul);border-radius:10px;background:var(--papel);color:var(--azul);font-weight:600;text-decoration:none}
@@ -276,16 +287,22 @@ footer button:hover{background:none}
 #avisoSalvar,#avisoFixas,#resumoFixas{margin-top:10px}#avisoSalvar a{color:var(--azul)}
 #ajudaFixas,#resumoFixas{font-size:.95rem;line-height:1.4}#ajudaFixas{margin-top:8px}
 #limparFixas{margin-top:12px}
+/* Fechado, o bloco tem a altura de um botão, e a área toda responde ao toque. */
+#blocoFixas{padding-top:0;padding-bottom:0}
+#blocoFixas summary{padding:10px 0;line-height:24px}
+#blocoFixas:has(details[open],#resumoFixas:not(:empty),#avisoFixas:not(:empty)){padding-bottom:16px}
+#blocoFixas :is(#ajudaFixas,details:not([open])+#resumoFixas){margin-top:0}
 [hidden]{display:none!important}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1200px){.direita{grid-template-columns:minmax(0,1fr)}}
 /* No celular ficam fixos o logo, o nome, o valor e os modos; o botão de instalar rola com a página. */
-@media(max-width:820px){.fixo,.faixa,.marca{display:contents}.placa{position:sticky;top:0;z-index:6;box-sizing:border-box;background:var(--papel);padding:8px 14px 4px}#controles{position:sticky;top:calc(var(--placa,82px) - 1px);z-index:5;padding:4px 14px 10px}#controles>div{grid-template-columns:minmax(0,38fr) minmax(0,62fr);justify-content:stretch;gap:3px 10px}.dinheiro{padding-left:8px}.dinheiro input,#formatado{font-size:1.1rem;padding:4px 4px 4px 6px}.modos{padding:3px}.modos label{font-size:.9rem;padding:5px 0}#plano{font-size:.95rem}#plano th,#plano td{padding:0 4px}#instalar{display:none}.instalacao:not(:has(#instalarApp:not([hidden]))){display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.marca{--nome:2rem;--sub:min(1.05rem,calc((100vw - 110px)/15.3))}.placa{width:100%;gap:12px}h1{flex:1;min-width:0}.instalacao{margin:12px 14px 0}h1 span{white-space:nowrap}.cartao{padding:18px}}
+@media(max-width:820px){.fixo,.faixa,.marca{display:contents}.placa{position:sticky;top:0;z-index:6;box-sizing:border-box;background:var(--papel);padding:8px 14px 4px}#controles{position:sticky;top:calc(var(--placa,82px) - 1px);z-index:5;padding:4px 14px 10px}#controles>div{grid-template-columns:minmax(0,38fr) minmax(0,62fr);justify-content:stretch;gap:3px 10px}.dinheiro{padding-left:8px}.dinheiro input,#formatado{font-size:1.1rem;padding:4px 4px 4px 6px}.modos{padding:3px}.modos label{font-size:.9rem;padding:5px 0}#plano{font-size:.95rem}#plano th,#plano td{padding:0 4px}#instalar{display:none}.instalacao:not(:has(#instalarApp:not([hidden]))){display:none}main{grid-template-columns:minmax(0,1fr);padding:0 14px 24px}.marca{--nome:2rem;--sub:min(1.05rem,calc((100vw - 110px)/15.3))}.placa{width:100%;gap:12px}h1{flex:1;min-width:0}.instalacao{margin:12px 14px 0}h1 span{white-space:nowrap}.cartao:not(#blocoFixas){padding:18px}#blocoFixas{padding-left:18px;padding-right:18px}}
 @media(max-width:480px){#formatado.longo{font-size:.95rem}}
 @media(max-width:399px){.modos label{font-size:.78rem;line-height:1.7}.dinheiro input,#formatado{font-size:1rem}#formatado.longo{font-size:.78rem}}
 @media(max-width:359px){#controles>div{column-gap:6px}.modos label{font-size:.7rem}.dinheiro{padding-left:5px}.dinheiro input,#formatado{font-size:.9rem;padding:4px 2px 4px 4px}#formatado.longo{font-size:.72rem}}
 @media(max-width:820px){#controles{padding:0 14px 5px}#controles>div{row-gap:1px}.compacto #inicio{padding:5px 14px 8px}#controles .dinheiro input,#controles #formatado{font-size:1rem}#controles #formatado.longo{font-size:.9rem}}
-@media(max-width:359px){main{padding-left:8px;padding-right:8px}.cartao{padding:14px 12px}#plano{font-size:.78rem}#plano :is(th,td){padding:0 2px;font-size:inherit}.volante{gap:3px}.volante :is(span,button){font-size:.78rem}#tabelaPossibilidades button{padding:3px 8px}}
+@media(max-width:820px){#valor{appearance:textfield}#valor::-webkit-inner-spin-button{appearance:none;margin:0}} /* as setinhas cobriam os números */
+@media(max-width:359px){main{padding-left:8px;padding-right:8px}.cartao:not(#blocoFixas){padding:14px 12px}#blocoFixas{padding-left:12px;padding-right:12px}#plano{font-size:.78rem}#plano :is(th,td){padding:0 2px;font-size:inherit}.volante{gap:3px}.volante :is(span,button){font-size:.78rem}#tabelaPossibilidades button{padding:3px 8px}}
 @media(max-width:399px){#controles #formatado.longo{font-size:.78rem}}
 @media(max-width:359px){#controles .dinheiro input,#controles #formatado{font-size:.89rem}#controles #formatado.longo{font-size:.72rem}}
 /* Tela baixa: a frase fica ao lado dos valores, para a faixa fixa ocupar menos altura. */
@@ -312,7 +329,7 @@ main{margin-top:12px;gap:12px}
 h2,summary,.salva h3{font-size:1rem}
 #cabe h2,#possibilidades h2{font-size:min(1rem,5.9cqi)}
 #tituloModo{font-size:min(1rem,5.6cqi)}
-.principal{font-size:1rem;padding:12px}
+.principal{font-size:1rem}
 .legenda-dezenas dd{font-size:.95rem}
 :root{--altura:36px}
 .topo:has(>.passos[hidden]){min-height:0}
@@ -320,7 +337,7 @@ h2,summary,.salva h3{font-size:1rem}
 .acoes button{padding:7px 11px;font-size:.89rem}
 #divisao{font-size:.89rem}#cadaUm{font-size:.834rem}
 #plano,#tabela,#tabelaPossibilidades th,#tabelaPossibilidades td,#rotuloPossibilidades,.salva summary{font-size:.89rem}
-#ajuda,#ajudaFixas,#resumoFixas,#sobrePossibilidades,.legenda-dezenas,#resumo,#chancesPlano,#chance,#resumoPossibilidade,.legenda,#troca,#trava,#avisoSobra,#avisoFixas,#avisoSalvar,#avisoMinhas,#controles #aviso,#minhas>p,.salva p,footer,footer nav{font-size:.834rem}
+#ajuda,#ajudaFixas,#resumoFixas,#sobrePossibilidades,.legenda-dezenas,#resumo,#chancesPlano,#chance,#resumoPossibilidade,.legenda,#troca,#trava,#avisoFixas,#avisoSalvar,#avisoMinhas,#minhas>p,.salva p,footer,footer nav{font-size:.834rem}
 #notaJogos,.aceite,.fonte{font-size:.78rem}
 }
 </style>
@@ -344,9 +361,8 @@ h2,summary,.salva h3{font-size:1rem}
     <h2>Calculadora de Apostas</h2>
     <div class="linha"><label for="dezenas">Selecione o nº de dezenas por aposta</label><output id="qtd" for="dezenas">06</output></div>
     <input type="range" id="dezenas" min="6" max="20" value="6" aria-describedby="pontas trava">
-    <div id="calculo"><dl class="legenda-dezenas" id="pontas"></dl><p id="notaJogos" class="suave">Jogos são as combinações de 6&nbsp;dezenas dentro de cada aposta.</p></div>
+    <div id="calculo"><dl class="legenda-dezenas" id="pontas"></dl><p id="notaJogos" class="suave">Cada combinação de 6&nbsp;dezenas é um jogo.</p></div>
     <div id="trava" role="status"></div>
-    <div id="avisoSobra" role="status"></div>
   </div>
   <div class="cartao fio" id="blocoFixas" hidden><details><summary>Seus números (opcional)</summary>
     <p class="suave" id="ajudaFixas">Marque os números que devem entrar em todas as apostas. O GAMES sorteia os outros.</p>
@@ -364,9 +380,10 @@ h2,summary,.salva h3{font-size:1rem}
   <section class="cartao fio" id="possibilidades" tabindex="-1" hidden>
     <h2 id="tituloPossibilidades"></h2>
     <p id="sobrePossibilidades" class="suave" role="status"></p>
+    <button type="button" id="reduzir" hidden></button>
     <p id="rotuloPossibilidades"></p>
     <div class="rolagem alta"><table id="tabelaPossibilidades" aria-labelledby="rotuloPossibilidades"><thead></thead><tbody></tbody></table></div>
-    <button type="button" id="maisPossibilidades" hidden>Mostrar mais</button>
+    <div id="pePossibilidades"><button type="button" id="maisPossibilidades" hidden>Mostrar mais</button><button type="button" class="seta" id="descer" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 16 10"><path d="m2 2 6 6 6-6"/></svg></button></div>
     <p id="resumoPossibilidade" class="suave" aria-live="polite"></p>
   </section>
   <div id="blocoGerar"><button class="principal" id="gerar" form="form">Gerar apostas</button>
@@ -564,7 +581,7 @@ function gerarApostas(plano, fixas = []) {
 }
 </script>
 <script>
-const VERSAO = '1.1.7'; // o instalador e a atualização automática leem este número
+const VERSAO = '1.1.8'; // o instalador e a atualização automática leem este número
 const SITE = 'https://wattsbr.github.io/GAMES/';
 const $ = id => document.getElementById(id);
 const num = v => v.toLocaleString('pt-BR');
@@ -581,6 +598,8 @@ const chancesPrevistas = () => chancesDo(plano.itens, fixas.length ? chanceConju
 const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 let plano, gerado = [], exibidas = 0, ajustado = '';
 const modoAtual = () => document.querySelector('[name=modo]:checked').value;
+// Com a tabela de possibilidades à vista (Escolher, ou sobra no Fixar), quem gera são os botões dela.
+const tabelaGera = () => !$('possibilidades').hidden;
 let quantidades = {}, escolheu = false; // modo Escolher: tamanho da aposta → quantas; se veio de um toque na tabela
 let complemento = null, sobraFixa = 0;  // modo Fixar: apostas menores que completam o valor, e quanto sobra sem elas
 
@@ -651,7 +670,7 @@ function mostrarFaixa(centavos) {
 // Título e explicação do primeiro bloco, conforme o botão de Como usar o dinheiro.
 const MODOS = {
   escolher: ['Escolher na tabela de possibilidades', 'Você escolhe na tabela quantas apostas fazer e com quantas dezenas. Depois de gerar, pode trocar as dezenas no volante.'],
-  fixo: ['Fixar dezenas por jogo', 'Todas as apostas têm a mesma quantidade de dezenas. Se sobrar valor, uma tabela mostra como completá-lo.'],
+  fixo: ['Fixar dezenas por jogo', 'Todas as apostas têm a mesma quantidade de dezenas. Se sobrar valor, você pode reduzi-lo ou completá-lo.'],
   variavel: ['Distribuir maximizando dezenas', 'O GAMES usa o maior nº de dezenas por aposta que o valor paga. O que sobra vai para apostas de menos dezenas.'],
 };
 // Não muda enquanto a pessoa digita, para o campo não sair do lugar.
@@ -673,8 +692,8 @@ function atualizar() {
   const vazio = !$('valor').value && !$('valor').validity.badInput;
   let erro = '';
   if (vazio);
-  else if (!(centavos >= PRECO)) erro = `Informe pelo menos ${reais(PRECO)}, o preço de um jogo simples.`;
-  else if (centavos > MAXIMO) erro = `O valor máximo permitido é ${reais(MAXIMO)}, o preço de uma aposta de ${MAX_DEZENAS} dezenas.`;
+  else if (!(centavos >= PRECO)) erro = `Mínimo: ${reais(PRECO)} (um jogo simples).`;
+  else if (centavos > MAXIMO) erro = `Máximo: ${reais(MAXIMO)} (${MAX_DEZENAS} dezenas).`;
   else if (modoAtual() === 'fixo' && centavos < preco) erro = `Uma aposta de ${n} dezenas custa ${reais(preco)}. Escolha menos dezenas.`;
   const valido = !erro && !vazio;
   // O seletor só vai até onde o valor paga. Durante a digitação, não derruba as dezenas já escolhidas.
@@ -719,21 +738,19 @@ function atualizar() {
   $('qtd').textContent = dois(n);
   [$('tituloModo').textContent, $('ajuda').textContent] = MODOS[modoAtual()];
   $('erro').textContent = erro;
-  $('aviso').innerHTML = erro ? '' : centavos % PRECO ? `${reais(centavos)} não é múltiplo de ${reais(PRECO)}. O valor será ajustado para ${reais(centavos - centavos % PRECO)}.`
+  $('aviso').innerHTML = erro ? '' : centavos % PRECO ? `Será ajustado para ${reais(centavos - centavos % PRECO)} (múltiplo de 6).`
     : ajustado;
-  // Fica perto do seletor, que é a causa da sobra, e não empurra os botões de modo.
-  $('avisoSobra').innerHTML = erro || centavos % PRECO || modoAtual() !== 'fixo' || !plano.saldo ? ''
-    : `Vão sobrar ${reais(plano.saldo)}.<div><button type="button" value="${plano.custo / 100}">Reduzir para ${reais(plano.custo)}</button></div>`;
   $('cabe').hidden = escolher || vazio;
   $('blocoGerar').hidden = vazio;
-  // No Escolher, o botão gera a possibilidade em destaque.
+  $('gerar').hidden = tabelaGera(); // o aceite dos termos fica, porque vale também para os botões da tabela
   $('blocoFixas').hidden = vazio;
   const conflito = valido ? conflitoFixas(plano.itens, fixas.length) : '';
   mostrarFixas(conflito);
   $('gerar').disabled = !!erro || !plano.apostas || !!conflito;
   $('plano').tBodies[0].innerHTML = plano.itens.map(i => linha([num(i.quantidade), i.dezenas, num(i.jogos), reais(i.custo)])).join('');
   $('plano').tFoot.innerHTML = `<tr><td colspan="2">Total: ${num(plano.apostas)}</td><td>${num(plano.jogos)}</td><td>${reais(plano.custo)}</td></tr>`;
-  $('resumo').textContent = erro ? '' : (plano.saldo ? `Sobram ${reais(plano.saldo)}.` : 'O valor é usado por inteiro.');
+  // No Fixar, a sobra tem bloco próprio.
+  $('resumo').textContent = erro || tabelaGera() ? '' : (plano.saldo ? `Sobram ${reais(plano.saldo)}.` : 'O valor é usado por inteiro.');
   $('chancesPlano').textContent = plano.apostas ? `Chances aproximadas:\n${chancesPrevistas()}` : '';
   $('tabela').tBodies[0].innerHTML = Array.from({ length: 15 }, (_, i) => i + 6).map(d =>
     linha([dois(d), num(jogosSimples(d)), `<span class="longo">R$ </span>${num(jogosSimples(d) * PRECO / 100)}<span class="longo">,00</span>`, ...[6, 5, 4].map(k => `<span class="longo">1 em </span>${num(Math.round(1 / chanceDe(d, k)))}`)], d === n ? 'atual' : '')).join('');
@@ -824,32 +841,51 @@ function mostrarPossibilidades(valido) {
   $('tituloPossibilidades').classList.toggle('umaLinha', fixar);
   if (fixar) {
     const { quantidade } = plano.itens[0];
-    $('tituloPossibilidades').textContent = `Como completar ${reais(centavos - centavos % PRECO)}`;
-    $('sobrePossibilidades').textContent = `Com ${plural(quantidade, 'aposta', 'apostas')} de ${n} dezenas, sobram ${reais(valor)}. ` +
-      (muitas ? 'Há milhares de formas de usar essa sobra. Estas são algumas. ' : total === 1 ? '' : `Há ${num(total)} formas de usar essa sobra inteira. `) +
-      'Os botões desta tabela geram as apostas iguais e mais as que completam o valor.';
+    $('tituloPossibilidades').textContent = `Sobram ${reais(valor)}`;
+    $('sobrePossibilidades').textContent = `Você pode reduzir o valor ou completar ${reais(centavos - centavos % PRECO)} com apostas menores. ` +
+      (muitas ? 'Há milhares de formas de usar a sobra. Estas são algumas. ' : total === 1 ? '' : `Há ${num(total)} formas de usar a sobra inteira. `) +
+      `O botão Gerar cria ${quantidade === 1 ? 'a aposta' : `as ${num(quantidade)} apostas`} de ${n}\u00a0dezenas e mais as que completam o valor.`;
+    $('reduzir').textContent = `Reduzir para ${reais(plano.custo)}`;
+    $('reduzir').value = plano.custo / 100;
   } else {
     $('tituloPossibilidades').textContent = `Possibilidades com ${reais(valor)} e pelo menos uma aposta de ${n} dezenas`;
     $('sobrePossibilidades').textContent = (muitas ? `Há milhares de possibilidades com aposta de ${n} dezenas. Estas são algumas.`
       : total === 1 ? `Há 1 possibilidade com aposta de ${n} dezenas que usa o valor inteiro.` : `Há ${num(total)} possibilidades com aposta de ${n} dezenas que usam o valor inteiro.`) +
-      (total > 1 ? ' Cada linha mostra quantas apostas fazer de cada tamanho.' : '') + ' Toque em Gerar na linha que preferir, ou use o botão Gerar apostas, abaixo da tabela, para gerar a que está em destaque. Para ver outras, mova o seletor de dezenas.';
+      (total > 1 ? ' Cada linha mostra quantas apostas fazer de cada tamanho.' : '') + ' Toque em Gerar na que preferir. Para ver outras, mova o seletor de dezenas.';
   }
   if (geradas.size) $('sobrePossibilidades').textContent += ' As marcadas como Já geradas são liberadas quando você muda o valor ou as dezenas.';
-  $('tabelaPossibilidades').tHead.innerHTML = `<tr>${tamanhos.map(n => `<th scope="col" aria-label="${n} dezenas">${n}</th>`).join('')}<th scope="col">Total<span class="longo"> de apostas</span></th><th><span class="oculto">Gerar</span></th></tr>`;
+  $('tabelaPossibilidades').tHead.innerHTML = `<tr>${tamanhos.map(n => `<th scope="col" aria-label="${n} dezenas">${n}</th>`).join('')}<th scope="col">Total<span class="longo"> de apostas</span></th><th><span class="oculto">Gerar</span><button type="button" class="seta fim" id="subir" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 10"><path d="m2 8 6-6 6 6"/></svg></button></th></tr>`;
   $('tabelaPossibilidades').tBodies[0].innerHTML = linhas.map((p, i) => {
     const q = Object.fromEntries(p.partes), emUso = p.partes.join('|') === daLista;
     const nome = p.partes.map(([n, k]) => `${num(k)} de ${n} dezenas`).join(' e ');
     return `<tr data-i="${i}"${emUso ? ' class="atual" aria-current="true"' : ''}>${tamanhos.map(n => `<td>${q[n] ? num(q[n]) : '–'}</td>`).join('')}<td>${num(p.apostas)}</td><td>${geradas.has(p.partes.join('|')) ? '<span class="feita">Já geradas</span>' : `<button type="button" aria-label="Gerar: ${nome}">Gerar</button>`}</td></tr>`;
   }).join('');
   $('resumoPossibilidade').hidden = fixar;
+  $('reduzir').hidden = !fixar;
   $('resumoPossibilidade').innerHTML = `<span class="parte">Apostas em destaque (faixa azul):\n${plano.itens.map(i => `${num(i.quantidade)} de ${i.dezenas} dezenas (${reais(i.custo)})`).join(' +\n')}\nTotal: ${reais(plano.custo)}</span><span class="parte">Chances aproximadas:\n${chancesPrevistas()}</span>`;
   $('maisPossibilidades').hidden = possibilidadesExibidas >= total;
+  mostrarSetas();
 }
+const caixaPossibilidades = $('tabelaPossibilidades').parentElement;
+function mostrarSetas() {
+  const c = caixaPossibilidades, resta = c.scrollHeight - c.clientHeight;
+  if (!c.clientHeight) return;
+  $('descer').hidden = resta < 2;
+  $('descer').style.width = `${c.querySelector('td:last-child>*')?.offsetWidth || 60}px`; // na mesma coluna dos botões
+  $('descer').classList.toggle('fim', c.scrollTop > resta - 2);
+  $('subir')?.classList.toggle('fim', c.scrollTop < 2);
+}
+caixaPossibilidades.addEventListener('scroll', mostrarSetas, { passive: true });
+new ResizeObserver(mostrarSetas).observe(caixaPossibilidades);
+$('possibilidades').addEventListener('click', e => {
+  const seta = e.target.closest('.seta');
+  if (seta) caixaPossibilidades.scrollBy({ top: (seta.id === 'subir' ? -1 : 1) * caixaPossibilidades.clientHeight * .7, behavior: suave() });
+});
 // Baixa o valor para o múltiplo de R$ 6,00 mais próximo.
 function ajustar() {
   const centavos = Math.round(+$('valor').value * 100), resto = centavos % PRECO;
   if ($('erro').textContent || !resto) return;
-  ajustado = `Valor ajustado de ${reais(centavos)} para ${reais(centavos - resto)}, múltiplo de ${reais(PRECO)}.`;
+  ajustado = `Ajustado para ${reais(centavos - resto)} (múltiplo de 6).`;
   $('valor').value = (centavos - resto) / 100;
   atualizar();
 }
@@ -968,9 +1004,7 @@ $('valor').addEventListener('blur', e => {
   }
   else acertar();
 });
-$('avisoSobra').addEventListener('click', e => {
-  if (e.target.value) { oferecerVolta(); escolheu = false; ajustado = ''; $('valor').value = e.target.value; $('trava').textContent = ''; atualizar(); $('gerar').focus({ preventScroll: true }); }
-});
+$('reduzir').addEventListener('click', e => { oferecerVolta(); escolheu = false; ajustado = ''; $('valor').value = e.target.value; $('trava').textContent = ''; atualizar(); $('gerar').focus({ preventScroll: true }); });
 function irParaPossibilidades() {
   $('possibilidades').focus({ preventScroll: true });
   $('possibilidades').scrollIntoView({ block: 'start', behavior: suave() });
@@ -1071,11 +1105,9 @@ function mostrarGeradas(distintos) {
 }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
-  const escolher = modoAtual() === 'escolher';
-  if (!escolher || naTela !== chaveDoPlano()) guardarGerada(); // repetir a mesma possibilidade sorteia de novo
-  complemento = null; // no Fixar, este botão gera só as apostas iguais
+  if (tabelaGera()) return irParaPossibilidades(); // Enter no campo de valor
+  guardarGerada();
   gerar();
-  if (escolher && gerado.length) naTela = chaveDoPlano();
 });
 $('lista').addEventListener('click', e => { const b = e.target.closest('.aposta'); if (!b) return;
   marcar(+b.dataset.i);
